@@ -66,7 +66,7 @@ This is the status table of the paper (Status of each result).
 | Exposed edges, the universal window, windows of linear dilemmas | not found in the texts read (application) |
 | Theorem E (joint continuity for the hole at 0, β ≤ 2) | conditional on Lu–Steiner–Zou Thm. 1.4 |
 | Entropy identity for lexicographic shifts on finite alphabets | map-level form due to Oliveira; a symbolic proof is given |
-| The Trinity-Infinity papers checked, and the Series II game | the table of that part separates known results, results not found, and a result proved only at nine values |
+| The Trinity-Infinity papers checked, and the Series II game | the table of that part separates known results, results not found, and a result proved only at nine values. On 2026-12-01 the draft [trinity-ii-game](https://github.com/cpsbvbng26-dotcom/trinity-ii-game) (not peer reviewed, no DOI) proved that equality on the whole interval [1/2, 1/√2]. The paper and the Figshare version are unchanged |
 
 ## Contents
 
