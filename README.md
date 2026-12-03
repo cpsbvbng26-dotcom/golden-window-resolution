@@ -11,6 +11,11 @@ Resolution of the Golden-Window Conjecture and Related Results on β-Transformat
 番号が指す Figshare の記録の中身は、確かめていません。
 2026-10-13 の Figshare の稿（`10.6084/m9.figshare.34419198`）の新しい版ではなく、別の項目です。
 
+2026-12-03 に、所有者が数学の問題の集まり MathDB に、黄金比の窓の予想の項目を投稿しました。
+所在は <https://mathdb.com/p/414882/golden-window-conjecture-measure-and-dimension-of-a-fractal> です。
+MathDB は、投稿の数学としての正しさを確かめない場です。
+項目の状態は、投稿した人の主張です。
+
 ## 二つ目の稿：穴が 0 にあるときの同時連続性（β > 1）
 
 `continuity/` に、二つ目の稿 "Joint Continuity in (β, t) of the Hausdorff Dimension of Survivor Sets of β-Transformations with a Hole at 0, for All β > 1" の原稿・PDF・台本・出力を置いています。

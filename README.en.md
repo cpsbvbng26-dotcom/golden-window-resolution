@@ -11,6 +11,11 @@ The number was received from the owner on 2026-11-18.
 The content of the Figshare record it points to has not been checked.
 It is a separate item, not a new version of the Figshare preprint of 2026-10-13 (`10.6084/m9.figshare.34419198`).
 
+On 2026-12-03 the owner posted an entry for the golden-window conjecture on MathDB, a database of mathematical problems.
+It is at <https://mathdb.com/p/414882/golden-window-conjecture-measure-and-dimension-of-a-fractal>.
+MathDB does not check whether a post is mathematically correct.
+The status of the entry is the claim of the person who posted it.
+
 ## The second paper: joint continuity for the hole at 0 (β > 1)
 
 `continuity/` holds the source, PDF, scripts and outputs of a second paper, "Joint Continuity in (β, t) of the Hausdorff Dimension of Survivor Sets of β-Transformations with a Hole at 0, for All β > 1".
