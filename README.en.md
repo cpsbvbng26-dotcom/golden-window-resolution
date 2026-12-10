@@ -8,12 +8,13 @@ The paper is on Figshare. Its DOI is [`10.6084/m9.figshare.35050300`](https://do
 The archive of this repository (v1.0.0) is on Zenodo. Its DOI is [`10.5281/zenodo.24382288`](https://doi.org/10.5281/zenodo.24382288), and the DOI common to all versions is [`10.5281/zenodo.24382287`](https://doi.org/10.5281/zenodo.24382287).
 To cite the paper, use the Figshare DOI, not the Zenodo one.
 The number was received from the owner on 2026-11-18.
+The paper is a preprint and has not been peer-reviewed.
 The content of the Figshare record it points to has not been checked.
 It is a separate item, not a new version of the Figshare preprint of 2026-10-13 (`10.6084/m9.figshare.34419198`).
 
 On 2026-12-03 the owner posted an entry for the golden-window conjecture on MathDB, a database of mathematical problems.
 It is at <https://mathdb.com/p/414882/golden-window-conjecture-measure-and-dimension-of-a-fractal>.
-MathDB does not check whether a post is mathematically correct.
+Having an entry on MathDB does not mean that its mathematics has been checked.
 The status of the entry is the claim of the person who posted it.
 
 ## The second paper: joint continuity for the hole at 0 (β > 1)
@@ -80,14 +81,14 @@ This is the status table of the paper (Status of each result).
 | `paper/` | LaTeX source and the built PDF |
 | `scripts/curve/` | numbers along the golden curve (Theorems A–E, the table of Proposition 9) |
 | `scripts/edges/` | the generalization and the window tables |
-| `scripts/symbolic/`, `scripts/symbolic-referee/` | the section on lexicographic shifts; the latter was written separately for the referee pass |
+| `scripts/symbolic/`, `scripts/symbolic-referee/` | the section on lexicographic shifts; the latter was written separately for the internal check (run with Claude Code; not peer review) |
 | `scripts/trinity/` | the part on the Trinity-Infinity papers and the Series II game |
 | `expected/` | the output of each script; the checks compare byte for byte |
 | `verification/` | the checks |
 | `figshare/` | the five items for Figshare and the script that makes them |
 | `continuity/paper/` | LaTeX source and built PDF of the second paper |
 | `continuity/scripts/`, `continuity/expected/` | the scripts behind the numbers of the second paper, and their outputs |
-| `continuity/REFEREE.md` | the referee record of the second paper |
+| `continuity/REFEREE.md` | the record of the internal check of the second paper (run with Claude Code; not peer review) |
 
 `verification/check_numbers.py` compares each number in its table with the output of the script named for it, and it fails on any decimal printed with three or more places that has no entry.
 Decimals with fewer places and integers are compared only where the table lists them.
@@ -134,7 +135,7 @@ The DOIs were read from DataCite the same day, and the owner agreed to their bei
 
 ## The three checks each result passed
 
-In the referee pass, each part was put through three checks.
+In the internal check (run with Claude Code; not peer review), each part was put through three checks.
 The first is a re-derivation of the proof.
 The second and third are the scripts below.
 
