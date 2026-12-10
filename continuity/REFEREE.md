@@ -1,5 +1,7 @@
 # Referee record: the continuity paper
 
+In this record, "referee" and "referee pass" mean an internal check run with Claude Code, partly in separate sessions. None of it is peer review, and neither paper has been peer-reviewed.
+
 Paper: `continuity/paper/joint-continuity.tex` and its PDF `continuity/paper/joint-continuity.pdf` (dated 19 November 2026).
 `verification/check_copies.py` holds the SHA-256 of the PDF and checks it; the READMEs state its page count, which the same check compares with the PDF.
 The paper is not yet deposited, and no DOI has been received.

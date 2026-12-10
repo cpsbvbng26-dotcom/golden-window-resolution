@@ -8,12 +8,13 @@ Resolution of the Golden-Window Conjecture and Related Results on β-Transformat
 このリポジトリの保存版（v1.0.0）は Zenodo にあります。DOI は [`10.5281/zenodo.24382288`](https://doi.org/10.5281/zenodo.24382288) で、すべての版に共通する DOI は [`10.5281/zenodo.24382287`](https://doi.org/10.5281/zenodo.24382287) です。
 稿を引くときは、Zenodo ではなく Figshare の DOI を使います。
 番号は 2026-11-18 に利用者から受け取りました。
+稿はプレプリントで、査読を受けていません。
 番号が指す Figshare の記録の中身は、確かめていません。
 2026-10-13 の Figshare の稿（`10.6084/m9.figshare.34419198`）の新しい版ではなく、別の項目です。
 
 2026-12-03 に、所有者が数学の問題の集まり MathDB に、黄金比の窓の予想の項目を投稿しました。
 所在は <https://mathdb.com/p/414882/golden-window-conjecture-measure-and-dimension-of-a-fractal> です。
-MathDB は、投稿の数学としての正しさを確かめない場です。
+MathDB に項目があることは、数学としての正しさが確かめられたことを意味しません。
 項目の状態は、投稿した人の主張です。
 
 ## 二つ目の稿：穴が 0 にあるときの同時連続性（β > 1）
@@ -81,14 +82,14 @@ Figshare の稿（`10.6084/m9.figshare.34419198`、2026-10-13）は、その集�
 | `paper/` | LaTeX の原稿と、組んだ PDF |
 | `scripts/curve/` | 窓の曲線に沿った数（定理 A〜E、命題 9 の表） |
 | `scripts/edges/` | 辺への一般化と窓の表 |
-| `scripts/symbolic/`、`scripts/symbolic-referee/` | 有限の字母の辞書式シフトの節。後者は査読のために別に書いた台本です |
+| `scripts/symbolic/`、`scripts/symbolic-referee/` | 有限の字母の辞書式シフトの節。後者は点検（Claude Code で行ったもの。査読ではありません）のために別に書いた台本です |
 | `scripts/trinity/` | Trinity-Infinity の三篇の点検と Series II のゲームの節 |
 | `expected/` | 各台本の出力。検査はこれと一字一句で比べます |
 | `verification/` | 検査 |
 | `figshare/` | Figshare に置く五つの品と、それを作る台本 |
 | `continuity/paper/` | 二つ目の稿の LaTeX の原稿と、組んだ PDF |
 | `continuity/scripts/`、`continuity/expected/` | 二つ目の稿の数を出す台本と、その出力 |
-| `continuity/REFEREE.md` | 二つ目の稿の査読の記録 |
+| `continuity/REFEREE.md` | 二つ目の稿の点検の記録（Claude Code で行ったもの。査読ではありません） |
 
 `verification/check_numbers.py` は、表に載せた紙面の数を、それぞれの台本の出力と突き合わせます。
 紙面にある小数点以下三桁以上の数で、突き合わせの行が無いものがあれば落ちます。
@@ -138,7 +139,7 @@ DOI は、同じ日に DataCite で読み、所有者が書くことを認めま
 
 ## 各結果が通った三つの検査
 
-紙面の査読（決めごと 18）で、各部分を三つの検査に掛けました。
+紙面の点検（決めごと 18。Claude Code で行ったもので、査読ではありません）で、各部分を三つの検査に掛けました。
 一つ目は証明の導き直しです。
 二つ目と三つ目は、下の台本です。
 
