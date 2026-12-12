@@ -1,6 +1,10 @@
+<div align="center">
+
 # The Golden-Window Conjecture
 
-Kind: Thought experiment / conjecture　Status: Frozen
+<sub>Kind: Thought experiment / conjecture　Status: Frozen</sub>
+
+</div>
 
 > [!IMPORTANT]
 > The paper is a preprint and has not been peer-reviewed.
