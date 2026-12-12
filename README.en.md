@@ -1,14 +1,18 @@
-# golden-window-resolution
+# The Golden-Window Conjecture
+
+Kind: Thought experiment / conjecture　Status: Frozen
+
+> [!IMPORTANT]
+> The paper is a preprint and has not been peer-reviewed.
 
 Source, PDF and verification scripts of the paper "Resolution of the Golden-Window Conjecture and Related Results on β-Transformations with a Hole and on the Trinity-Infinity Series II Game".
 
-[日本語](README.md)
+[日本語](README.md) ｜ **English**
 
 The paper is on Figshare. Its DOI is [`10.6084/m9.figshare.35050300`](https://doi.org/10.6084/m9.figshare.35050300).
 The archive of this repository (v1.0.0) is on Zenodo. Its DOI is [`10.5281/zenodo.24382288`](https://doi.org/10.5281/zenodo.24382288), and the DOI common to all versions is [`10.5281/zenodo.24382287`](https://doi.org/10.5281/zenodo.24382287).
 To cite the paper, use the Figshare DOI, not the Zenodo one.
 The number was received from the owner on 2026-11-18.
-The paper is a preprint and has not been peer-reviewed.
 The content of the Figshare record it points to has not been checked.
 It is a separate item, not a new version of the Figshare preprint of 2026-10-13 (`10.6084/m9.figshare.34419198`).
 
