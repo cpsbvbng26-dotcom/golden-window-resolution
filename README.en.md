@@ -1,8 +1,6 @@
 <div align="center">
 
-# The Golden-Window Conjecture
-
-<sub>Kind: Thought experiment / conjecture　Status: Frozen</sub>
+# Resolution of the Golden-Window Conjecture
 
 </div>
 
@@ -183,6 +181,7 @@ The second paper's literature section and `continuity/REFEREE.md` record this di
 Claude Code (Anthropic) was used to search and read the literature, to draft and check the proofs, to write the verification scripts and to draft the text.
 The author is responsible for the content.
 Claude is not an author.
+On 2026-12-12, at the owner's request, Muse (Meta) restyled the top of the README.
 
 ## Error reports and personal data
 
