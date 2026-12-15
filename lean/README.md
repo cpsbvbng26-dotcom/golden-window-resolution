@@ -12,6 +12,13 @@ Lu–Steiner–Zou の定理の特別な場合、§2.2 の変数の置き換え�
 Lean は 4.15.0 です（`lean-toolchain`）。
 Mathlib は v4.15.0 です（`lakefile.lean`、`lake-manifest.json`）。
 
+## 所在
+
+このフォルダと根の Lean の設定をまとめた束は、Figshare に Software として置きます。
+DOI は [`10.6084/m9.figshare.35335351`](https://doi.org/10.6084/m9.figshare.35335351) です。
+2026-12-16 に利用者が DOI を予約し、その番号を受け取って書きました。
+公開は利用者のアカウントで行います。番号が指す記録の中身は、確かめていません。
+
 ## ビルドと監査
 
 ```
