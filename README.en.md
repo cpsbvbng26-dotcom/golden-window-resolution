@@ -96,6 +96,7 @@ This is the status table of the paper (Status of each result).
 | `continuity/scripts/`, `continuity/expected/` | the scripts behind the numbers of the second paper, and their outputs |
 | `continuity/REFEREE.md` | the record of the internal check of the second paper (run with Claude Code; not peer review) |
 | `lean/` | a formalisation in Lean 4 (Theorem 3.2(3) and Theorems A–D of §4; `lean/README.md`, in Japanese, gives the contents and the status) |
+| `Submission.lean`, `lakefile.lean`, `lean-toolchain`, `lake-manifest.json` | the settings that build `lean/` from the root, and the Lean file for the solution field of MathDB |
 
 `verification/check_numbers.py` compares each number in its table with the output of the script named for it, and it fails on any decimal printed with three or more places that has no entry.
 Decimals with fewer places and integers are compared only where the table lists them.
@@ -122,6 +123,13 @@ What is not a new result of the paper (special cases of the theorem of Lu, Stein
 Which `axiom`s a theorem depends on is shown by `#print axioms` and checked by `lean/Audit.lean`.
 The `lean` job of the CI runs the build and the audit.
 `verification/check_lean.py` checks the shape of that folder without building it.
+
+`Submission.lean` at the root is there for the solution field of MathDB (Lean proof on GitHub), which asks for a public repository with `Submission.lean` at the root.
+It restates the three claims of the conjecture (measure zero, dimension in (0,1), monotonicity, continuity and end limits of the dimension) from the theorems of `lean/`.
+The first two are the `axiom`s themselves; only the third is a proof.
+All are statements about the survivor set S; the payoff set Tδ of the conjecture is not defined.
+The root `lakefile.lean` builds the same files of `lean/`.
+`lean-toolchain` and `lake-manifest.json` are identical to those in `lean/`.
 
 ## Items for Figshare (figshare/)
 

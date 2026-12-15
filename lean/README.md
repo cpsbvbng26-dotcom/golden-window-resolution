@@ -21,6 +21,8 @@ lake env lean Audit.lean
 ```
 
 `lake build` は、`GoldenWindow.lean` が読み込む七つのファイルをすべて組みます。
+リポジトリの根でも、`lake exe cache get`、`lake build`、`lake env lean lean/Audit.lean` で同じものが組めます。
+根では、MathDB に出す `Submission.lean` も組みます。
 `Audit.lean` は、`GoldenWindow` の名の下の宣言をすべて調べます。
 `sorryAx` に依る宣言が一つでもあれば、落ちます。
 置かれた `axiom` が下の表の四つと食い違えば、落ちます。
@@ -30,7 +32,7 @@ lake env lean Audit.lean
 Lean の標準の三つ（`propext`、`Classical.choice`、`Quot.sound`）は、表に書いていません。
 2026-12-15 に、この手順でビルドと監査が通ることを確かめました。
 同じ日に、`sorry` の定理を一つ足すと監査が落ちること、`axiom` を一つ足すと監査が落ちること、表の定理の依存を一つ書き換えると監査が落ちることも確かめました。
-CI（`.github/workflows/verify.yml` の `lean`）も、同じ手順を回します。
+CI（`.github/workflows/verify.yml` の `lean`）は、根と `lean/` の中の両方で、同じ手順を回します。
 `verification/check_lean.py` は、ビルドをせずに、このフォルダの形を確かめます。
 表の「依る axiom」の列が `Audit.lean` の `expectedDeps` と合うことも、そこで確かめます。
 
