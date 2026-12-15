@@ -147,8 +147,9 @@ CI の `lean` がビルドと監査を回します。
 `lean-toolchain` と `lake-manifest.json` は、`lean/` のものと一字一句同じです。
 
 この形式化の範囲・axiom・監査・限界を書いた短い技術報告を、Figshare に稿（Preprint）として置き、`lean/` と根の Lean の設定をまとめた束を添えます。DOI は [`10.6084/m9.figshare.35335351`](https://doi.org/10.6084/m9.figshare.35335351) です。
-2026-12-16 に利用者が DOI を予約し、その番号を受け取って書きました。
-公開は利用者のアカウントで行います。番号が指す記録の中身は、確かめていません。
+2026-12-16 に利用者が DOI を予約し、同じ日（日本時間）に公開しました。
+Figshare の API と DataCite で、公開されていること（DataCite の状態は findable）と、上げた二つのファイルがこちらで作ったものと MD5 まで同じことを確かめました。
+Figshare の記録の題は、稿の PDF の題と違います（記録は「Lean 4 formalisation of the resolution of the golden-window conjecture (Theorem 3.2(3) and Theorems A–D)」）。
 
 ## Figshare に置く品（figshare/）
 
