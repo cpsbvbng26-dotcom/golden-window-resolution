@@ -143,8 +143,9 @@ The root `lakefile.lean` builds the same files of `lean/`.
 `lean-toolchain` and `lake-manifest.json` are identical to those in `lean/`.
 
 A short technical report on the scope, axioms, audit and limits of this formalisation is deposited on Figshare as a preprint, together with a bundle of `lean/` and the root Lean settings, with DOI [`10.6084/m9.figshare.35335351`](https://doi.org/10.6084/m9.figshare.35335351).
-The owner reserved the DOI on 2026-12-16, and the number was written here as received.
-Publication is done from the owner's account. The contents of the record the number points to have not been checked.
+The owner reserved the DOI on 2026-12-16 and published the record the same day (Japan time).
+The Figshare API and DataCite show it as public (DataCite state: findable), and the two uploaded files match the ones built here, MD5 for MD5.
+The record's title differs from the title of the report PDF (the record reads "Lean 4 formalisation of the resolution of the golden-window conjecture (Theorem 3.2(3) and Theorems A–D)").
 
 ## Items for Figshare (figshare/)
 
