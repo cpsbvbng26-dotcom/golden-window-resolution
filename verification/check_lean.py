@@ -21,6 +21,11 @@ The build itself (lake build, then lake env lean Audit.lean) runs in the `lean` 
 6. The counts that lean/README.md writes in words: the files the root imports and the axioms
    of the table.
 7. No path of a particular machine (a home directory or /tmp) anywhere in lean/.
+8. The root project (2026-12-15), which puts Submission.lean at the root for MathDB: lean-toolchain and
+   lake-manifest.json are byte-identical to those in lean/; lakefile.lean requires Mathlib at the same
+   version, takes GoldenWindow from srcDir "lean" and has a Submission library; Submission.lean imports
+   GoldenWindow, has no sorry or admit, every theorem it uses from GoldenWindow exists, and it says that
+   Tδ is not defined and that its statements are about S.
 
   python3 verification/check_lean.py           # the check
   python3 verification/check_lean.py --break   # breaks each of 1-7 in memory; each must fail
@@ -52,6 +57,10 @@ def load():
         "lakefile": read("lakefile.lean"),
         "manifest": read("lake-manifest.json"),
         "other": {},
+        "r_toolchain": open(os.path.join(ROOT, "lean-toolchain"), encoding="utf-8").read(),
+        "r_manifest": open(os.path.join(ROOT, "lake-manifest.json"), encoding="utf-8").read(),
+        "r_lakefile": open(os.path.join(ROOT, "lakefile.lean"), encoding="utf-8").read(),
+        "submission": open(os.path.join(ROOT, "Submission.lean"), encoding="utf-8").read(),
     }
     for dp, dns, fns in os.walk(LEAN):
         dns[:] = [x for x in dns if x != ".lake"]
@@ -194,6 +203,33 @@ def problems(d):
         if pat.format(KANJI.get(k, str(k))) not in d["readme"]:
             out.append(f"lean/README.md: does not say '{pat.format(KANJI.get(k, str(k)))}' (the count is {k})")
 
+    # 8. the root project and Submission.lean
+    if d["r_toolchain"] != d["toolchain"]:
+        out.append("lean-toolchain: differs from lean/lean-toolchain")
+    if d["r_manifest"] != d["manifest"]:
+        out.append("lake-manifest.json: differs from lean/lake-manifest.json")
+    rl = d["r_lakefile"]
+    if not re.search(r'require mathlib from git\s+"https://github\.com/leanprover-community/mathlib4\.git"\s*@\s*"' + re.escape(VERSION) + '"', rl):
+        out.append(f"lakefile.lean: Mathlib is not required at {VERSION}")
+    if not re.search(r'lean_lib GoldenWindow where\s+srcDir := "lean"', rl):
+        out.append('lakefile.lean: GoldenWindow is not taken from srcDir "lean"')
+    if not re.search(r"^lean_lib Submission\b", rl, re.M):
+        out.append("lakefile.lean: no Submission library")
+    sub = d["submission"]
+    scode = strip_comments(sub)
+    if not re.search(r"^import GoldenWindow\s*$", sub, re.M):
+        out.append("Submission.lean: does not import GoldenWindow")
+    for w in ("sorry", "admit"):
+        if re.search(r"(?<![\w.'])" + w + r"(?![\w'])", scode):
+            out.append(f"Submission.lean: contains `{w}` outside comments")
+    allnames = theorems | set(declared) | {n for s in code.values() for n in re.findall(r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+([\w.']+)", s, re.M)}
+    for n in re.findall(r":=\s*\(?\s*([A-Za-z_][\w']*)", scode):
+        if n not in allnames:
+            out.append(f"Submission.lean: uses `{n}`, which is not declared in lean/GoldenWindow")
+    for needle in ("`Tδ` is not defined here", "every statement\nbelow is about `S`"):
+        if needle.replace("\\n", "\n") not in sub:
+            out.append(f"Submission.lean: does not say {needle!r}")
+
     # 7. no machine paths
     for rel, s in sorted(d["other"].items()):
         for pat in (r"~/", r"/tmp/", r"/home/", r"/root/", r"/Users/"):
@@ -239,6 +275,13 @@ def break_test(d):
                                    root=lambda s: s + "import GoldenWindow.TheoremE\n")),
         ("a machine path in the README", variant(other=lambda o: {**o, "README.md": o["README.md"] + "\n~/workspace/lean-golden-window/\n"})),
         ("a /tmp path in a Lean file", variant(other=lambda o: {**o, "lakefile.lean": o["lakefile.lean"] + "\n-- /tmp/tarshim/tar\n"})),
+        ("the root toolchain differs", variant(r_toolchain=lambda s: s.replace(VERSION, "v4.16.0"))),
+        ("the root manifest differs", variant(r_manifest=lambda s: s.replace('"inputRev": "' + VERSION, '"inputRev": "master'))),
+        ("the root lakefile takes GoldenWindow from elsewhere", variant(r_lakefile=lambda s: s.replace('srcDir := "lean"', 'srcDir := "src"'))),
+        ("the root lakefile has no Submission library", variant(r_lakefile=lambda s: s.replace("lean_lib Submission where", "lean_lib Other where"))),
+        ("a sorry in Submission.lean", variant(submission=lambda s: s.replace("  theorem_3_2_3_along_curve\n", "  sorry\n", 1))),
+        ("Submission.lean uses a theorem that is not there", variant(submission=lambda s: s.replace("  theorem_3_2_3_along_curve\n", "  theorem_3_2_4_along_curve\n", 1))),
+        ("Submission.lean drops the Tδ caveat", variant(submission=lambda s: s.replace("`Tδ` is not defined here", "`Tδ` is defined elsewhere"))),
     ]
     bad = 0
     for name, e in cases:
