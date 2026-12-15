@@ -47,6 +47,8 @@ jobs:
       - run: python verification/check_copies.py --break
       - run: python verification/check_lean.py
       - run: python verification/check_lean.py --break
+      - run: python verification/check_lean_defs.py
+      - run: python verification/check_lean_defs.py --break
 
   # 二つ目の稿（continuity/）。台本を回して continuity/expected/ と一字一句で比べ、紙面の数と突き合わせる。
   continuity:
