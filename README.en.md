@@ -116,6 +116,7 @@ python3 verification/check_text.py
 python3 verification/check_copies.py
 python3 verification/check_figshare.py
 python3 verification/check_lean.py
+python3 verification/check_lean_defs.py
 ```
 
 ## Formalisation in Lean 4
@@ -128,6 +129,8 @@ What is not a new result of the paper (special cases of the theorem of Lu, Stein
 Which `axiom`s a theorem depends on is shown by `#print axioms` and checked by `lean/Audit.lean`.
 The `lean` job of the CI runs the build and the audit.
 `verification/check_lean.py` checks the shape of that folder without building it.
+`verification/check_lean_defs.py` transcribes some of the Lean definitions (from the forced path to h) into Python and checks that they give the numbers printed in the paper.
+The points a sceptical reader could attack, and the answers, are in the section 「突かれやすいところと守り」 of `lean/README.md` (in Japanese).
 
 `Submission.lean` at the root is there for the solution field of MathDB (Lean proof on GitHub), which asks for a public repository with `Submission.lean` at the root.
 It restates the three claims of the conjecture (measure zero, dimension in (0,1), monotonicity, continuity and end limits of the dimension) from the theorems of `lean/`.

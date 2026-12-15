@@ -13,7 +13,8 @@ The build itself (lake build, then lake env lean Audit.lean) runs in the `lean` 
    `expectedDeps` of lean/Audit.lean lists for the theorems of that row, and every theorem of
    that table is in `expectedDeps` and the other way round. (Audit.lean checks `expectedDeps`
    against `#print axioms`; this check ties the README to it.)
-3. No `sorry` or `admit` outside comments and strings.
+3. No `sorry` or `admit` outside comments and strings, and none of the ways around the kernel's check
+   (`native_decide`, `implemented_by`, `extern`, `opaque`, `unsafe`) in lean/ or in Submission.lean.
 4. Every Lean name in the table of proved results in lean/README.md is declared as a theorem;
    a row marked proved names at least one, and a row that is not proved names none.
 5. The versions: lean-toolchain is Lean v4.15.0, lakefile.lean requires Mathlib at v4.15.0,
@@ -113,6 +114,7 @@ def problems(d):
     out = []
     mods = d["mods"]
     code = {m: strip_comments(s) for m, s in mods.items()}
+    scode_sub = strip_comments(d["submission"])
 
     # 1. the root imports every module
     imported = set(re.findall(r"^import GoldenWindow\.(\w+)\s*$", d["root"], re.M))
@@ -136,6 +138,12 @@ def problems(d):
         for w in ("sorry", "admit"):
             if re.search(r"(?<![\w.'])" + w + r"(?![\w'])", s):
                 out.append(f"lean/GoldenWindow/{m}.lean: contains `{w}` outside comments")
+
+    # 3b. no escape hatches that let code bypass the kernel's check
+    for m, s in list(code.items()) + [("../Submission", scode_sub)]:
+        for w in ("native_decide", "implemented_by", "extern", "opaque", "unsafe", "decide := true"):
+            if re.search(r"(?<![\w.'])" + re.escape(w) + r"(?![\w'])", s):
+                out.append(f"lean/GoldenWindow/{m}.lean: contains `{w}`")
 
     # 4. names in the table of proved results are theorems
     theorems = {n for s in code.values() for n in re.findall(r"^\s*theorem\s+([\w.']+)", s, re.M)}
@@ -223,7 +231,8 @@ def problems(d):
         if re.search(r"(?<![\w.'])" + w + r"(?![\w'])", scode):
             out.append(f"Submission.lean: contains `{w}` outside comments")
     allnames = theorems | set(declared) | {n for s in code.values() for n in re.findall(r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+([\w.']+)", s, re.M)}
-    for n in re.findall(r":=\s*\(?\s*([A-Za-z_][\w']*)", scode):
+    for n in re.findall(r":=\s*\(?\s*([A-Za-z_][\w'.]*)", scode):
+        n = n.split(".")[-1]
         if n not in allnames:
             out.append(f"Submission.lean: uses `{n}`, which is not declared in lean/GoldenWindow")
     for needle in ("`Tδ` is not defined here", "every statement\nbelow is about `S`"):
@@ -279,6 +288,8 @@ def break_test(d):
         ("the root manifest differs", variant(r_manifest=lambda s: s.replace('"inputRev": "' + VERSION, '"inputRev": "master'))),
         ("the root lakefile takes GoldenWindow from elsewhere", variant(r_lakefile=lambda s: s.replace('srcDir := "lean"', 'srcDir := "src"'))),
         ("the root lakefile has no Submission library", variant(r_lakefile=lambda s: s.replace("lean_lib Submission where", "lean_lib Other where"))),
+        ("native_decide in a proof", variant(mods=mod("TheoremD", lambda s: s.replace(":= by", ":= by\n  native_decide", 1)))),
+        ("implemented_by in Submission.lean", variant(submission=lambda s: s + "\n@[implemented_by id] def f (n : Nat) : Nat := n\n")),
         ("a sorry in Submission.lean", variant(submission=lambda s: s.replace("  theorem_3_2_3_along_curve\n", "  sorry\n", 1))),
         ("Submission.lean uses a theorem that is not there", variant(submission=lambda s: s.replace("  theorem_3_2_3_along_curve\n", "  theorem_3_2_4_along_curve\n", 1))),
         ("Submission.lean drops the Tδ caveat", variant(submission=lambda s: s.replace("`Tδ` is not defined here", "`Tδ` is defined elsewhere"))),

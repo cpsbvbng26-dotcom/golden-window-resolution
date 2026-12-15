@@ -119,6 +119,7 @@ python3 verification/check_text.py
 python3 verification/check_copies.py
 python3 verification/check_figshare.py
 python3 verification/check_lean.py
+python3 verification/check_lean_defs.py
 ```
 
 ## Lean 4 による形式化
@@ -131,6 +132,8 @@ python3 verification/check_lean.py
 どの `axiom` に依るかは `#print axioms` で見え、`lean/Audit.lean` が確かめます。
 CI の `lean` がビルドと監査を回します。
 `verification/check_lean.py` は、ビルドをせずに、そのフォルダの形を確かめます。
+`verification/check_lean_defs.py` は、Lean の定義の一部（強制路から h まで）を Python に写し、紙面に印字された数が出ることを確かめます。
+突かれやすいところと、それへの答えは、`lean/README.md` の「突かれやすいところと守り」にあります。
 
 根の `Submission.lean` は、MathDB の解答の欄（Lean proof on GitHub）のために置いたものです。
 その欄は、`Submission.lean` を根に置いた公開リポジトリを求めています。

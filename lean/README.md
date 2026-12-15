@@ -5,6 +5,7 @@
 稿の新しい結果でないものは証明せず、`axiom` として置いています。
 Lu–Steiner–Zou の定理の特別な場合、§2.2 の変数の置き換え、§2.3 の z*(δ) の定め方がそれにあたります。
 置いた仮定は、`#print axioms` ですべて見えます。
+`GoldenWindow/Defense.lean` は、突かれやすいところへの答えを証明したものです（下の「突かれやすいところと守り」）。
 
 ## 版
 
@@ -20,7 +21,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-`lake build` は、`GoldenWindow.lean` が読み込む七つのファイルをすべて組みます。
+`lake build` は、`GoldenWindow.lean` が読み込む八つのファイルをすべて組みます。
 リポジトリの根でも、`lake exe cache get`、`lake build`、`lake env lean lean/Audit.lean` で同じものが組めます。
 根では、MathDB に出す `Submission.lean` も組みます。
 `Audit.lean` は、`GoldenWindow` の名の下の宣言をすべて調べます。
@@ -54,10 +55,13 @@ CI（`.github/workflows/verify.yml` の `lean`）は、根と `lean/` の中の�
 
 `zStar` は、Gδ(z) = 1 の (0,1) の根が在れば、その一つを選ぶものとして定義されています。
 そのため `zStar_spec` は、根が在ることだけから出ます。
-根が在ることは、次元公式の `axiom` から z = δ^dim をとれば出るように見えます。
-そうなら `zStar_spec` は定理にでき、`axiom` が一つ減ります。
-この見込みは手で考えたもので、Lean では確かめていません。
-コードには手を入れていません。
+根が在ることは、次元公式の `axiom` から z = δ^dim をとれば出ます。
+`Defense.lean` の `zStar_spec_of_dimension_formula` が、これを次元公式の `axiom` だけから証明しています。
+測度零の `axiom` も、`measure_zero_of_dimension_formula` が次元公式の `axiom` だけから証明しています（dimH S < 1 なので、1 次元の Hausdorff 測度、つまり Lebesgue 測度が 0 になる）。
+受け取った `axiom` の宣言は残しているので、`#print axioms` にはそのまま出ます。
+主定理の `#print axioms` には、`zStar_spec` と次元公式の二つが出ます。
+主定理を `zStar_spec` 無しに証明し直してはいません。
+`zStar_spec` が次元公式から出るので、中身としては次元公式一つに頼っている、というところまでが言えることです。
 
 ## 何を証明したか
 
@@ -79,6 +83,10 @@ CI（`.github/workflows/verify.yml` の `lean`）は、根と `lean/` の中の�
 | 定理 C(4)：σᵏu ≺ u、u が底 e^h での 1 の貪欲展開であること、単純 Parry 数、成分ごとに h が異なること、台地の同定 | `theoremC4_unconditional`（`TheoremC45.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
 | 定理 C(5)：dim の狭義単調性、dim′ の式がほとんどいたるところで成り立つこと、dim が絶対連続でないこと | `theoremC5_unconditional`（`TheoremC45.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
 | 定理 D：三つの恒等式と、二つの閾値が δ3(c/b) に一致すること | `theoremD`（`TheoremD.lean`） | 証明済み | なし |
+| 守り：dimH S は ⊤ にならず、dim の toReal は何も失わない | `dimH_survivorS_ne_top`（`Defense.lean`） | 証明済み | なし |
+| 守り：`zStar_spec` は次元公式から出る | `zStar_spec_of_dimension_formula`（`Defense.lean`） | 証明済み | `known_lu_steiner_zou_dimension_formula` |
+| 守り：測度零は次元公式から出る | `measure_zero_of_dimension_formula`（`Defense.lean`） | 証明済み | `known_lu_steiner_zou_dimension_formula` |
+| 守り：S のアフィン像に挟まれた集合は、S と同じ次元を持ち、S が零集合なら零集合 | `dimH_eq_and_null_of_affine_sandwich`（`Defense.lean`） | 証明済み | なし |
 
 ## 紙面と違うところ
 
@@ -92,6 +100,36 @@ CI（`.github/workflows/verify.yml` の `lean`）は、根と `lean/` の中の�
 - 定理 C(4) と C(5) の語は、Mathlib に無いので `TheoremC45.lean` の中で定義しています。絶対連続（`AbsolutelyContinuousOn`）は、互いに素な有限個の区間による ε-δ の形です。1 の貪欲展開（`IsGreedyExpansionOfOne`）は、桁が 0 と 1 の場合に限った剰余の算法の形です。底が 2 のときはこの形では 1 の展開が正しく出ないので、正しいのは底が 2 未満のときです。単純 Parry 数（`IsSimpleParryNumber`）は、その展開が有限であることです。台地（`IsNondegeneratePlateauLevel`）は、窓の中の長さのある区間の上で h がとる値です。この稿の底 e^h は、h < log(1/δ) < log φ から φ 未満で、2 未満なので、この限り方で足ります。
 - 定理 A(1) の帰還の長さの差は、紙面の「Aδ∖{1} の隣り合う元」より広く、Aδ の任意の二元について示しています。
 - `TheoremA.lean` の大きな証明の二つに、`set_option maxHeartbeats 400000 in` が付いています。
+
+## 突かれやすいところと守り
+
+2026-12-15 に、攻める側の読み手として別の担当に紙面と Lean を読ませ、突かれやすいところを挙げさせました。
+致命的なものは見つかりませんでした。
+挙がったものと、それへの答えを並べます。
+守りと書いたものは、機械で確かめています。
+残ると書いたものは、機械では塞いでいません。
+
+| 突かれやすいところ | 答え | 状態 |
+| --- | --- | --- |
+| 予想は利得の集合 Tδ についてだが、Lean は Tδ を定義していない | S のアフィン像に挟まれた集合へ、次元と零集合を移す一歩は `dimH_eq_and_null_of_affine_sandwich` で証明した。Tδ がそのように挟まれること自体（二つの包含）は、紙面が [note] に引いて述べるだけである | 移す一歩は守り、二つの包含は残る |
+| 次元公式は `axiom` で、Lu–Steiner–Zou の特別な場合だという同一視は紙面の上の議論である。LSZ の Ω_{a,b} は 1^∞ や許されない頭 1^k を含み、穴 (t,1) と穴 (t/β,1/β) の生き残りの集合も等しくはない（等しいのは次元だけ）。ℓ(0w,10^∞) と 1_{Aδ} の同一視も、紙面は述べるだけである | 紙面は初等的な証明を与えている。LSZ の根との一致は、紙面の表では七つの δ で数値を比べただけである | 残る |
+| `zStar_spec` は根拠の薄い仮定ではないか | 次元公式から証明した（`zStar_spec_of_dimension_formula`） | 守り |
+| 測度零は仮定ではないか | 次元公式から証明した（`measure_zero_of_dimension_formula`） | 守り |
+| dim は toReal なので、dimH が ⊤ なら 0 に化ける | dimH S ≤ 1 を証明した（`dimH_survivorS_ne_top`） | 守り |
+| 形式化した定義が紙面と違えば、`axiom` が偽になり何でも出る（強制路から h まで） | `forcedPath`・`returnSet`・`G`・`zStar`・`h` を Python に一字ずつ写し、紙面に印字された数（台地 {1, 4} の h と両端の dim、1/φ + 10⁻¹⁰ と 10⁻⁸⁰ の Aδ と dim、2/3 − 10⁻⁴・10⁻⁶・10⁻¹⁰ の比）が出ることを確かめた（`verification/check_lean_defs.py`）。紙面の台本と同じ定義から出した数なので、食い違いが無いことの確かめであって、別の道からの確かめではない。強制路がちょうど 1 か δX を踏む可算個の δ での境界の取り方は数では見えないので、読み比べで確かめた | 守り（境界は読み比べ） |
+| 同じ攻め（S の側）：`survivorS`・`T`・`L`・`R`・`H`・`survivorK`・`betaTransform`・`holeEnd` | 台本では写していない。2026-12-15 に、こちらと攻める側の担当がそれぞれ紙面 §2 と読み比べ、どちらも合っていると判断した | 残る（読み比べだけ） |
+| S は `axiom` の中にしか出てこず、符号化の集合 Ωδ と S の対応は Lean で証明していない | 対応は紙面 §3 の初等的な議論である | 残る |
+| 定理 3.2(3) は Lu–Steiner–Zou の Theorem 1.4 から短く導けるのではないか（新しさへの攻め） | 紙面は Theorem 1.4 の証明を確かめておらず、定理 E をそれに条件付けている。3.2(3) の証明はそれに頼らない初等的なもので、Lean はその証明を通した | 新しさの主張は紙面の書き方どおり（読んだ文献には無かった）で、残る |
+| 紙面の左連続性の証明の書き方が粗い（r が導入されていない。sₖ = 1 は「最後の元の後」ではなく、最後の元を作る位置に出る） | Lean の `continuousOn_h_window` が証明を通している。紙面は凍結してあり、書き方は直していない | Lean では守り、紙面の書き方は残る |
+| Submission.lean の依存が黙って変わる | `#print axioms` の出力を `#guard_msgs` で固定した。変われば `lake build` が落ちる | 守り |
+| `sorry` や、検査を素通りする書き方（`native_decide` など）が紛れる | `Audit.lean` が `sorryAx` を数え、`check_lean.py` がその書き方を探す | 守り |
+| dimB S = dimH S は形式化していない | Mathlib に箱次元が無い | 残る |
+| 紙面の細かい書き方：sₖ = 1 のとき Aδ は有限だが強制路は止まらず、「n* = max Aδ（止まらなければ ∞）」の書き方とぶつかる。h > 0 を凍結した [v1] に引いている（Aδ が二つ以上の元を持つことからすぐ出る）。測度零を LSZ の Proposition 2.5 に帰しているが、測度零は dim < 1 から出る | 恒等式 (F3) はこの場合も成り立つ。Lean の `h_pos_of_mem_window` と `measure_zero_of_dimension_formula` は、それぞれを次元公式から証明している。紙面は凍結してあり、書き方は直していない。LSZ の Proposition 2.5 の中身は、ここでは読み直していない | 残る |
+| 査読を受けていない | 稿はプレプリントである | 残る |
+
+「絶対の守り」は無いと考えています。
+Lean が守れるのは、置いた `axiom` と、形式化した定義を受け入れた先までです。
+その手前（Tδ の二つの包含、次元公式、定義の写し方）は、紙面と読み比べと数で支えています。
 
 ## 形式化の経路
 
@@ -151,6 +189,8 @@ h の右連続性は語の数の右連続性から、左連続性は Aδ の有�
 確かめてはいません。
 このリポジトリに入れる作業は、Claude Code（Anthropic）で行いました。
 ビルド、`Audit.lean` による監査、注釈の直し、この README がそれにあたります。
+`GoldenWindow/Defense.lean` と `verification/check_lean_defs.py` は、Claude Code で書きました。
+突かれやすいところを挙げる読み手も、Claude Code の別の担当です。
 内容の責任は著者が負います。
 Claude は著者ではありません。
 

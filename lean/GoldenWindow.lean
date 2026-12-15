@@ -5,3 +5,4 @@ import GoldenWindow.TheoremD
 import GoldenWindow.TheoremCE
 import GoldenWindow.TheoremB
 import GoldenWindow.TheoremC45
+import GoldenWindow.Defense
