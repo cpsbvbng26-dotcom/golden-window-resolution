@@ -24,7 +24,7 @@ material in `GoldenWindow.Basic` without new machinery:
   and finite at every point of `U`; consequently `h` is locally
   constant on `U` with derivative `0` there, and `dim` has
   derivative `h δ / (δ (log (1/δ))^2) > 0` there (the pointwise
-  content of Theorem C(3)–(5) on `U`).  The rest of Theorem C(3)
+  content of Theorem C(3) and C(5) on `U`).  The rest of Theorem C(3)
   (continuity, monotonicity and end limits of `h`) and the strict
   monotonicity of `dim` in Theorem C(5) are proved in
   `GoldenWindow.Basic` (`continuousOn_h_window`,
@@ -36,7 +36,7 @@ the comment "Theorem B: statement and what remains" below), the
 measure-theoretic parts of Theorem C (C(2): `D` countable, `E`
 null; hence `U` dense of full measure, `h' = 0` a.e., `dim` not
 absolutely continuous), and the Parry-number statement C(4).
-The formalisation of these is in progress.
+None of these is in this file.
 -/
 
 open Set MeasureTheory Filter Topology

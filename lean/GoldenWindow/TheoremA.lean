@@ -35,8 +35,7 @@ and `Quot.sound`):
   (`theoremA_two`).
 
 Not formalised yet: Theorem A(1), the `O(log N/N)` assertion for
-`ηN` in (2), and all of (3).  The formalisation of these is in
-progress and is not in this file.
+`ηN` in (2), and all of (3).  None of these is in this file.
 -/
 
 open Set Filter Topology

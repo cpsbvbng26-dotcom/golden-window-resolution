@@ -30,8 +30,8 @@ files says what it proves and what it does not.
 Credit split, exactly as in the paper (§3, p. 3):
 * Theorem 3.1 (measure zero) and Theorem 3.2(1) (dimension formula)
   and 3.2(2) (dimension < 1) are special cases of Lu–Steiner–Zou
-  [Theorem 1.2, Proposition 2.5]; the paper gives elementary proofs
-  but credits the statements to them.  The equality `dimB = dimH` in
+  [Theorem 1.2 with Lemma 2.7, and Proposition 2.5]; the paper gives
+  elementary proofs but credits the statements to them.  The equality `dimB = dimH` in
   3.2(1) is "not stated in the texts read"; Mathlib has no box
   dimension, so that part is recorded in a comment only.
 * Theorem 3.2(3) (strict monotonicity, continuity and the end limits
@@ -90,7 +90,7 @@ def survivorS (δ : ℝ) : Set ℝ :=
 stopping when `sₖ ∈ [δX, 1)`.  Here the recursion is continued
 formally past the stopping point by the same two branches; the
 return set below only reads the path up to the stop, matching the
-paper (see the note in the README). -/
+paper (the guard is in the definition of `returnSet`). -/
 noncomputable def forcedPath (δ : ℝ) : ℕ → ℝ
   | 0 => X δ
   | (k + 1) =>
@@ -172,8 +172,8 @@ axiom known_lu_steiner_zou_measure_zero {δ : ℝ} (hδ : δ ∈ window) :
     volume (survivorS δ) = 0
 
 /-- Theorem 3.2(1) (dimension formula) and 3.2(2) (bound).
-Known results: special cases of Lu–Steiner–Zou [Theorem 1.2,
-Proposition 2.5]; elementary proof in the paper, §3.
+Known results: special cases of Lu–Steiner–Zou [Theorem 1.2 with
+Lemma 2.7, and Proposition 2.5]; elementary proof in the paper, §3.
 The paper also states `dimB S = dimH S` ("not stated in the texts
 read"); Mathlib has no box dimension, so that equality is not
 formalised here.  The uniqueness of `s` is the paper's
@@ -204,8 +204,8 @@ is every step of 3.2(3) that does not need that machinery:
 * `ContinuousOn h window → ContinuousOn dim window`;
 * the two end limits of `dim` from the corresponding limits of `h`;
 * the coding-set inclusion `Ωδ ⊆ Ωδ'` itself (the first step of the
-  paper's monotonicity argument; the missing link is
-  `h = entropy of Ωδ`, see README). -/
+  paper's monotonicity argument; the link missing at this stage,
+  `h = entropy of Ωδ`, is `entropy_eq_h`, proved in stage 6). -/
 
 theorem phi_pos : 0 < φ := by
   have h5 : (0:ℝ) < Real.sqrt 5 := Real.sqrt_pos.2 (by norm_num)
@@ -356,8 +356,9 @@ def codingSet (δ : ℝ) : Set (ℕ → ℕ) :=
 each constraint's left side is non-decreasing in `δ` (§3).
 This is the first step of the paper's monotonicity argument; the
 second step — `h δ` is the topological entropy of `Ωδ`, hence
-non-decreasing in `δ` — is not formalised (no subshift/entropy
-machinery in Mathlib; see README). -/
+non-decreasing in `δ` — was not formalised at this stage (no
+subshift/entropy machinery in Mathlib); stages 5 and 6 build it
+(`entropy_mono`, `entropy_eq_h`, `monotoneOn_h_window`). -/
 theorem codingSet_mono {δ δ' : ℝ} (hδ : 0 ≤ δ) (hle : δ ≤ δ')
     (hδ' : δ' < 1) : codingSet δ ⊆ codingSet δ' := by
   intro e he
@@ -388,14 +389,16 @@ theorem codingSet_mono {δ δ' : ℝ} (hδ : 0 ≤ δ) (hle : δ ≤ δ')
 
 /-! ## Stage 3: elementary parts, fastest first
 
-Ordered by how quickly each part can be proved (see README for the
-full ordered list).  This stage proves the algebraic facts about
+Ordered by how quickly each part can be proved (the full ordered
+list is in `lean/README.md`).  This stage proves the algebraic
+facts about
 `X` in the window, the first two forced-path steps (F1) and the
 first case of (F2), basic bounds for `G`, the resulting bounds for
 `zStar` and `h`, the end limits of `X`, `δX` and `s₁`, and the
 reformulation of the two end limits of `h` as limits of `zStar`.
 None of this uses the entropy machinery; the three remaining inputs
-(monotonicity, continuity, end limits of `h`) are untouched. -/
+(monotonicity, continuity, end limits of `h`) were untouched at
+this stage; stages 4 to 7 prove them. -/
 
 /-- The left end of the window satisfies `(1/φ)² + 1/φ = 1`
 (from `φ² = φ + 1`). -/
@@ -4478,7 +4481,8 @@ New result of the paper (not found in the texts read): as `δ`
 varies in the window, with base `β = 1/δ` and hole end `t(β)`
 moving together, `δ ↦ dimH S` is strictly increasing and
 continuous, with limit `0` at `1/φ` and limit `1` at `2/3`.
-The same holds for `Tδ`. -/
+The paper states the same for the payoff set `Tδ`; `Tδ` is not
+defined here, so that part is not formalised. -/
 
 theorem theorem_3_2_3_along_curve :
     StrictMonoOn dim window
