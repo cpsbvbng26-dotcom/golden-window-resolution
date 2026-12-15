@@ -1,0 +1,161 @@
+# Lean 4 による形式化
+
+稿（Figshare、DOI [`10.6084/m9.figshare.35050300`](https://doi.org/10.6084/m9.figshare.35050300)）の新しい部分を、Lean 4 と Mathlib で形式化したものです。
+定理 3.2(3) と、§4 の定理 A・B・C・D を、`sorry` 無しで証明しています。
+稿の新しい結果でないものは証明せず、`axiom` として置いています。
+Lu–Steiner–Zou の定理の特別な場合、§2.2 の変数の置き換え、§2.3 の z*(δ) の定め方がそれにあたります。
+置いた仮定は、`#print axioms` ですべて見えます。
+
+## 版
+
+Lean は 4.15.0 です（`lean-toolchain`）。
+Mathlib は v4.15.0 です（`lakefile.lean`、`lake-manifest.json`）。
+
+## ビルドと監査
+
+```
+cd lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+`lake build` は、`GoldenWindow.lean` が読み込む七つのファイルをすべて組みます。
+リポジトリの根でも、`lake exe cache get`、`lake build`、`lake env lean lean/Audit.lean` で同じものが組めます。
+根では、MathDB に出す `Submission.lean` も組みます。
+`Audit.lean` は、`GoldenWindow` の名の下の宣言をすべて調べます。
+`sorryAx` に依る宣言が一つでもあれば、落ちます。
+置かれた `axiom` が下の表の四つと食い違えば、落ちます。
+下の「何を証明したか」の表に名を挙げた定理は、一つずつ、`Audit.lean` の `expectedDeps` に書いた `axiom` と照らされます。
+違うものに依れば、落ちます。
+表の「依る axiom」の列は、その行の定理の `expectedDeps` を合わせたものです。
+Lean の標準の三つ（`propext`、`Classical.choice`、`Quot.sound`）は、表に書いていません。
+2026-12-15 に、この手順でビルドと監査が通ることを確かめました。
+同じ日に、`sorry` の定理を一つ足すと監査が落ちること、`axiom` を一つ足すと監査が落ちること、表の定理の依存を一つ書き換えると監査が落ちることも確かめました。
+CI（`.github/workflows/verify.yml` の `lean`）は、根と `lean/` の中の両方で、同じ手順を回します。
+`verification/check_lean.py` は、ビルドをせずに、このフォルダの形を確かめます。
+表の「依る axiom」の列が `Audit.lean` の `expectedDeps` と合うことも、そこで確かめます。
+
+## axiom として置いた結果
+
+| `axiom` | 中身 | 出どころ |
+| --- | --- | --- |
+| `survivorS_eq_image_survivorK` | 帰着 S = δ⁻¹K（§2.2） | 稿の変数の置き換え。稿も新しい数学としていません |
+| `zStar_spec` | 窓の中で Gδ が (0,1) に根を持ち、`zStar δ` がその根であること（§2.3） | z*(δ) の定め方。文献の結果ではありません |
+| `known_lu_steiner_zou_measure_zero` | 定理 3.1（S の Lebesgue 測度が零） | Lu–Steiner–Zou の特別な場合 |
+| `known_lu_steiner_zou_dimension_formula` | 定理 3.2(1)(2)（次元公式と dim < 1） | Lu–Steiner–Zou [Theorem 1.2 と Lemma 2.7、Proposition 2.5] の特別な場合 |
+
+帰着と測度零の `axiom` には、どの定理も依っていません。
+稿の dimB S = dimH S は、Mathlib に箱次元が無いため形式化していません。
+`axiom` が正しいかどうかは、形式化した定義（`survivorS`、`returnSet`、`G`、`h`、`dim` など）が紙面の定義と合っているかに懸かります。
+合っていなければ、`axiom` は偽になり、そこから何でも導けます。
+定義と紙面との突き合わせは、注釈を読み比べた範囲にとどまります。
+機械では確かめていません。
+
+`zStar` は、Gδ(z) = 1 の (0,1) の根が在れば、その一つを選ぶものとして定義されています。
+そのため `zStar_spec` は、根が在ることだけから出ます。
+根が在ることは、次元公式の `axiom` から z = δ^dim をとれば出るように見えます。
+そうなら `zStar_spec` は定理にでき、`axiom` が一つ減ります。
+この見込みは手で考えたもので、Lean では確かめていません。
+コードには手を入れていません。
+
+## 何を証明したか
+
+| 稿の結果 | Lean の名 | 状態 | 依る axiom |
+| --- | --- | --- | --- |
+| 定理 3.2(3)：S の次元の、曲線に沿った狭義単調性・連続性・両端の極限 | `theorem_3_2_3_along_curve`（`Basic.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
+| 定理 3.2 の Tδ（利得の集合）についての部分 | なし | 形式化していない（Tδ を定義していない） | なし |
+| 定理 A(1)：min(Aδ∖{1}) = N、帰還の長さの差、次元の上下の界と左の等号の条件 | `theoremA_one`（`TheoremA.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
+| 定理 A(2) の前半：W(N) < N log(1/ζN) < W(N)/(1 − W(N)/N) | `theoremA_two`（`TheoremA.lean`） | 証明済み | なし |
+| 定理 A(2) の後半と A(3)：N log(1/ηN) = W(N)(1 + O(log N/N))、dim の漸近の形 | `theoremA_two_three`（`TheoremA.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
+| 定理 B の定数：A* が δ = 2/3 での帰還集合であること、Σ (2/3)ⁿ = 1、M と C が正であること | `AStar_eq_returnSet`、`tsum_pow_AStar`、`M_pos`、`C_pos`（`TheoremBC.lean`） | 証明済み | なし |
+| 定理 B の M のもう一つの表し方 Σ (2/3)ʲ Tʲ(1) | `M_eq_tsum_betaTransform`（`TheoremB.lean`） | 証明済み | なし |
+| 定理 B：(1 − dim)/(2/3 − δ) → C | `theoremB`（`TheoremB.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
+| 定理 C(1) の前半：U が開集合であること | `isOpen_plateauU`（`TheoremBC.lean`） | 証明済み | なし |
+| 定理 C(1) の後半：Aδ が U の各成分の上で一定の有限集合であること | `theoremC1_component`（`TheoremBC.lean`） | 証明済み | `zStar_spec` |
+| 定理 C(2)：D が可算、E が零集合、U が開・稠密で補集合が零集合 | `theoremC2`（`TheoremCE.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
+| 定理 C(3) のうち、h の連続性・単調性・両端の極限 | `theoremC3_proved_part`（`TheoremBC.lean`） | 証明済み | `zStar_spec` |
+| 定理 C(3) のうち、h′ = 0 がほとんどいたるところで成り立つこと | `hasDerivAt_h_eq_zero_ae`（`TheoremCE.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
+| 定理 C(4)：σᵏu ≺ u、u が底 e^h での 1 の貪欲展開であること、単純 Parry 数、成分ごとに h が異なること、台地の同定 | `theoremC4_unconditional`（`TheoremC45.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
+| 定理 C(5)：dim の狭義単調性、dim′ の式がほとんどいたるところで成り立つこと、dim が絶対連続でないこと | `theoremC5_unconditional`（`TheoremC45.lean`） | 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |
+| 定理 D：三つの恒等式と、二つの閾値が δ3(c/b) に一致すること | `theoremD`（`TheoremD.lean`） | 証明済み | なし |
+
+## 紙面と違うところ
+
+形式化した定理の文は、次の二つを除いて紙面の文に沿っています。
+残りは、証明の経路と、紙面が前提にしている語の扱いの違いです。
+
+- 定理 D では、輪番が均衡である条件と (C,D,C) の枝が使える条件を、稿が述べる判定（Σrot ≥ 0、Σseg ≥ 0）のまま定義に置いています。紙面はこの同値を定理の文の中で述べていますが、形式化していません。
+- 定理 C(5) の「dim は絶対連続でない」は、「窓の中のどの区間 [a, b] の上でも絶対連続である、ということは無い」という形で述べています（`theoremC5_unconditional`）。紙面の一言を、このように読んだものです。
+- 定理 B は、紙面の平均値の定理の一歩を、商を両側から挟む評価に置き換えています（`TheoremB.lean` の冒頭）。
+- 定理 C(2) の E が零集合であることは、紙面の密度定理の経路ではなく、円筒による被覆と測度の縮み（紙面の Lemma T の一部）で示しています（`TheoremCE.lean` の冒頭）。この経路は、エントロピーと h の同定と dim < 1 を使うので、次元公式の `axiom` に依ります。
+- 定理 C(4) と C(5) の語は、Mathlib に無いので `TheoremC45.lean` の中で定義しています。絶対連続（`AbsolutelyContinuousOn`）は、互いに素な有限個の区間による ε-δ の形です。1 の貪欲展開（`IsGreedyExpansionOfOne`）は、桁が 0 と 1 の場合に限った剰余の算法の形です。底が 2 のときはこの形では 1 の展開が正しく出ないので、正しいのは底が 2 未満のときです。単純 Parry 数（`IsSimpleParryNumber`）は、その展開が有限であることです。台地（`IsNondegeneratePlateauLevel`）は、窓の中の長さのある区間の上で h がとる値です。この稿の底 e^h は、h < log(1/δ) < log φ から φ 未満で、2 未満なので、この限り方で足ります。
+- 定理 A(1) の帰還の長さの差は、紙面の「Aδ∖{1} の隣り合う元」より広く、Aδ の任意の二元について示しています。
+- `TheoremA.lean` の大きな証明の二つに、`set_option maxHeartbeats 400000 in` が付いています。
+
+## 形式化の経路
+
+定理 3.2(3) は、稿 §3 と同じく、エントロピー h を経て証明しています。
+次元公式 dim = h / log(1/δ) から、h の単調性・連続性・両端の極限を dim に移します。
+両端の極限は、帰還の間隔の評価と、恒等式 (F3) Gδ(δ) = δX + δ^{n*}(1 − s_{n*−1}) から出しています。
+h の単調性は、符号化の集合 Ωδ の語の数と位相的エントロピーを自前で組み、初帰還の分解でエントロピーと h が等しいことを示して出しています（`entropy_eq_h`）。
+Mathlib には部分シフトの位相的エントロピーが無いためです。
+h の右連続性は語の数の右連続性から、左連続性は Aδ の有限部分が保たれることとブロックの繰り返しから出しています（`continuousOn_h_window`）。
+§4 は、第八段階と第九段階で証明しました。
+各段の細部は、各ファイルの冒頭と本文の注釈にあります。
+
+## 残りの作業の順序（定理 3.2(3) まで）
+
+`Basic.lean` の注釈が「ordered list」「item」と呼ぶのは、次の並びです。
+第三段階で、早く証明できる順に並べたものです。
+受け取った README にあった表を写しました。
+`Basic.lean` の注釈が名を挙げるのは項 2 から項 10 までで、項 1 の中身はその README だけにあります。
+どれも済んでいます。
+
+| 項 | 中身 | 済んだ段階 |
+| --- | --- | --- |
+| 1 | 窓の代数、強制路の初項、G の評価、両端の初等的な極限 | 第三段階 |
+| 2 | (F2) の一般形と強制路の範囲（停止の条件を仮定に入れた形） | 第四段階 |
+| 3 | 右連続性の集合の形 Ωδ = ⋂ Ωδ′ | 第四段階 |
+| 4 | 左端での帰還の間隔 | 第四段階 |
+| 5 | 左端の極限 h → 0 | 第四段階 |
+| 6 | 恒等式 (F3) | 第四段階 |
+| 7 | 右端の極限 h → log(3/2) | 第四段階 |
+| 8 | h の単調性（語の数、Fekete の補題、`entropy_eq_h`） | 第五段階・第六段階 |
+| 9 | h の連続性 | 第七段階 |
+| 10 | 主定理の組み立て | 第七段階 |
+
+`Basic.lean` と `TheoremBC.lean` の本文の注釈は、それぞれの段階を書いた時点の状態を述べています。
+`Basic.lean` で、後の段階で済んだことを「まだ」と書いた箇所には、2026-12-15 に、どこで済んだかを書き足しました。
+`TheoremBC.lean` には、本文が第八段階の状態を述べていることを冒頭に書き足しました。
+そのうえで、本文の二か所に、どこで済んだかを書き足しました。
+
+## 注釈の直し
+
+受け取ったファイルの注釈を、2026-12-15 に、ファイルの中身と紙面に合わせて直しました。
+
+- `Basic.lean` の冒頭は、§4 をまだ形式化していないと書いていました。§4 のファイルの名を書きました。
+- `Basic.lean` の本文は、受け取った README の注記と順序の表を指していました。その README はここに置いていません。上の「残りの作業の順序」を置き、指す先を直しました。
+- `Basic.lean` の本文の五か所は、エントロピーと h の同定や h の三つの性質を「まだ」と書いていました。どの段階で済んだかを書き足しました。
+- `Basic.lean` の主定理の注釈は、Tδ についても同じことが成り立つと書いていました。Tδ は定義されていません。稿がそう述べることと、形式化していないことに直しました。
+- `Basic.lean` の Lu–Steiner–Zou の引用は、紙面の「Theorem 1.2 with Lemma 2.7, and Proposition 2.5」に合わせました。
+- `TheoremBC.lean` の冒頭と本文の二か所は、第八段階の時点で、定理 B・M のもう一つの表し方・E が零集合であること・C(4)・dim が絶対連続でないことを「まだ」と書いていました。第九段階でどのファイルで済んだかを書き足しました。
+- `TheoremCE.lean` の本文の一か所は、dim が絶対連続でないことを「ここでは証明していない」と書いていました。`TheoremC45.lean` にあることに直しました。
+
+証明の中身には手を入れていません。
+
+## 言語モデルの利用
+
+このフォルダの Lean のコードと注釈を書いた道具は、受け取ったファイルに記録がありません。
+所有者は、たぶん Muse（Meta）だと述べています。
+確かめてはいません。
+このリポジトリに入れる作業は、Claude Code（Anthropic）で行いました。
+ビルド、`Audit.lean` による監査、注釈の直し、この README がそれにあたります。
+内容の責任は著者が負います。
+Claude は著者ではありません。
+
+## ライセンス
+
+このフォルダのコードは MIT（`../LICENSE-CODE`）です。
+Mathlib はこのフォルダに含めていません。
+`lake exe cache get` と `lake build` が取ってくるもので、Mathlib のライセンス（Apache 2.0）に従います。

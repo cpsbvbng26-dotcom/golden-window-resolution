@@ -29,7 +29,7 @@ def u(*cps):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {".git", "__pycache__"}
-TEXT_EXT = {".md", ".tex", ".py", ".yml", ".yaml", ".cff", ".txt", ".json", ".log", ".out", ""}
+TEXT_EXT = {".md", ".tex", ".lean", ".py", ".yml", ".yaml", ".cff", ".txt", ".json", ".log", ".out", ""}
 
 Z = "z" + "en"
 UNI = "univ"

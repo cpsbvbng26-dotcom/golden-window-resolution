@@ -45,6 +45,8 @@ jobs:
       - run: python verification/check_numbers.py --break
       - run: python verification/check_copies.py
       - run: python verification/check_copies.py --break
+      - run: python verification/check_lean.py
+      - run: python verification/check_lean.py --break
 
   # 二つ目の稿（continuity/）。台本を回して continuity/expected/ と一字一句で比べ、紙面の数と突き合わせる。
   continuity:
@@ -76,3 +78,32 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python verification/check_figshare.py --rebuild
       - run: python verification/check_figshare.py --break
+
+  # lean/ の Lean 4 の形式化。elan と Lean 4.15.0 は版と SHA-256 を固定して GitHub の Release から取る。
+  # Mathlib は lake-manifest.json が固定した commit で、組んだものをキャッシュから取る。
+  # 根の lakefile.lean（Submission.lean を含む）と lean/lakefile.lean の両方で組む。
+  # Audit.lean は sorryAx に依る宣言、表に無い axiom、README の表の定理の依存の食い違いのどれかがあれば落ちる。
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - name: elan 4.5.0 と Lean 4.15.0
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          curl -sSfL -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.15.0/lean-4.15.0-linux.tar.zst
+          echo "af71a2569a9f68337de2434829b3008cd8e32c436e9cb6bd8c84a2c2ba3585c9  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/tc"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/tc"
+          "$HOME/.elan/bin/elan" toolchain link leanprover--lean4---v4.15.0 "$RUNNER_TEMP/tc/lean-4.15.0-linux"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lean --version
+      - name: 根で組む（Submission.lean を含む）
+        run: lake exe cache get && lake build && lake env lean lean/Audit.lean
+      - name: lean/ の中で組む
+        working-directory: lean
+        run: lake exe cache get && lake build && lake env lean Audit.lean

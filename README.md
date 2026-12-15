@@ -96,6 +96,8 @@ Figshare の稿（`10.6084/m9.figshare.34419198`、2026-10-13）は、その集�
 | `continuity/paper/` | 二つ目の稿の LaTeX の原稿と、組んだ PDF |
 | `continuity/scripts/`、`continuity/expected/` | 二つ目の稿の数を出す台本と、その出力 |
 | `continuity/REFEREE.md` | 二つ目の稿の点検の記録（Claude Code で行ったもの。査読ではありません） |
+| `lean/` | Lean 4 による形式化（定理 3.2(3) と §4 の定理 A〜D。`lean/README.md` に中身と状態があります） |
+| `Submission.lean`、`lakefile.lean`、`lean-toolchain`、`lake-manifest.json` | 根から `lean/` を組む設定と、MathDB の解答の欄に出す Lean のファイル |
 
 `verification/check_numbers.py` は、表に載せた紙面の数を、それぞれの台本の出力と突き合わせます。
 紙面にある小数点以下三桁以上の数で、突き合わせの行が無いものがあれば落ちます。
@@ -111,7 +113,27 @@ python3 verification/check_numbers_continuity.py
 python3 verification/check_text.py
 python3 verification/check_copies.py
 python3 verification/check_figshare.py
+python3 verification/check_lean.py
 ```
+
+## Lean 4 による形式化
+
+`lean/` に、稿の新しい部分を Lean 4 と Mathlib で形式化したものを置いています。
+定理 3.2(3)（S の次元の、曲線に沿った狭義単調性・連続性・両端の極限）は、`sorry` 無しで証明されています。
+同じ定理の Tδ についての部分は、形式化していません。
+§4 の定理 A〜D も、`sorry` 無しで証明されています。
+稿の新しい結果でないもの（Lu–Steiner–Zou の定理の特別な場合、§2.2 の変数の置き換え、§2.3 の z*(δ) の定め方）は証明せず、`axiom` として置いています。
+どの `axiom` に依るかは `#print axioms` で見え、`lean/Audit.lean` が確かめます。
+CI の `lean` がビルドと監査を回します。
+`verification/check_lean.py` は、ビルドをせずに、そのフォルダの形を確かめます。
+
+根の `Submission.lean` は、MathDB の解答の欄（Lean proof on GitHub）のために置いたものです。
+その欄は、`Submission.lean` を根に置いた公開リポジトリを求めています。
+中身は、予想の三つの主張（測度が零、次元が (0,1) にあること、次元の単調性・連続性・両端の極限）を、`lean/` の定理から言い直したものです。
+前の二つは `axiom` そのもので、三つ目だけが証明です。
+どれも生き残りの集合 S についての文で、予想の言う利得の集合 Tδ は定義していません。
+根の `lakefile.lean` は、`lean/` の同じファイルを組みます。
+`lean-toolchain` と `lake-manifest.json` は、`lean/` のものと一字一句同じです。
 
 ## Figshare に置く品（figshare/）
 
@@ -187,6 +209,10 @@ Claude Code（Anthropic）を使いました。
 内容の責任は著者が負います。
 Claude は著者ではありません。
 2026-12-12 に、所有者の求めで、Muse（Meta）が README の冒頭の意匠を整えました。
+`lean/` の Lean のコードを書いた道具は、受け取ったファイルに記録がありません。
+所有者は、たぶん Muse（Meta）だと述べています。
+確かめてはいません。
+`lean/` をこのリポジトリに入れる作業（ビルド、監査、注釈の直し）は Claude Code で行いました。
 
 ## 誤りの知らせと個人の情報
 
@@ -206,5 +232,5 @@ issue で届いた個人の情報の扱いと、開示・訂正・利用の停�
 
 ## ライセンス
 
-稿と散文は CC BY 4.0（`LICENSE`）、台本と検査は MIT（`LICENSE-CODE`）です。
+稿と散文は CC BY 4.0（`LICENSE`）、台本と検査と `lean/` の Lean のコードは MIT（`LICENSE-CODE`）です。
 稿が引く他の著者の文（定理・補題・注意などの文）は、CC BY 4.0 でも MIT でも許諾しておらず、それぞれの権利者のものです。
