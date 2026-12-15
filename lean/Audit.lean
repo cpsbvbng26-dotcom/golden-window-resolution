@@ -49,7 +49,11 @@ def expectedDeps : List (Name × List Name) :=
    (`GoldenWindow.hasDerivAt_h_eq_zero_ae, [`dim, `zStar]),
    (`GoldenWindow.theoremC4_unconditional, [`dim, `zStar]),
    (`GoldenWindow.theoremC5_unconditional, [`dim, `zStar]),
-   (`GoldenWindow.TheoremD.theoremD, [])]
+   (`GoldenWindow.TheoremD.theoremD, []),
+   (`GoldenWindow.Defense.dimH_survivorS_ne_top, []),
+   (`GoldenWindow.Defense.zStar_spec_of_dimension_formula, [`dim]),
+   (`GoldenWindow.Defense.measure_zero_of_dimension_formula, [`dim]),
+   (`GoldenWindow.Defense.dimH_eq_and_null_of_affine_sandwich, [])]
 
 /-- The short names used in `expectedDeps`. -/
 def shortName (a : Name) : Name :=
