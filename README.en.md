@@ -142,7 +142,7 @@ All are statements about the survivor set S; the payoff set Tδ of the conjectur
 The root `lakefile.lean` builds the same files of `lean/`.
 `lean-toolchain` and `lake-manifest.json` are identical to those in `lean/`.
 
-A bundle of `lean/` and the root Lean settings is deposited on Figshare as Software, with DOI [`10.6084/m9.figshare.35335351`](https://doi.org/10.6084/m9.figshare.35335351).
+A short technical report on the scope, axioms, audit and limits of this formalisation is deposited on Figshare as a preprint, together with a bundle of `lean/` and the root Lean settings, with DOI [`10.6084/m9.figshare.35335351`](https://doi.org/10.6084/m9.figshare.35335351).
 The owner reserved the DOI on 2026-12-16, and the number was written here as received.
 Publication is done from the owner's account. The contents of the record the number points to have not been checked.
 
