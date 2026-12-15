@@ -19,7 +19,10 @@ The content of the Figshare record it points to has not been checked.
 It is a separate item, not a new version of the Figshare preprint of 2026-10-13 (`10.6084/m9.figshare.34419198`).
 
 On 2026-12-03 the owner posted an entry for the golden-window conjecture on MathDB, a database of mathematical problems.
-It is at <https://mathdb.com/p/414882/golden-window-conjecture-measure-and-dimension-of-a-fractal>.
+It is at <https://mathdb.com/p/kdb4a195de78/golden-window-conjecture-measure-and-dimension-of-a-fractal>.
+The owner gave this URL on 2026-12-15.
+Until then this README gave the URL recorded on 2026-12-03, with `/p/414882/`.
+Whether the old URL still opens has not been checked.
 Having an entry on MathDB does not mean that its mathematics has been checked.
 The status of the entry is the claim of the person who posted it.
 On 2026-12-15 the owner posted a solution to that entry.
