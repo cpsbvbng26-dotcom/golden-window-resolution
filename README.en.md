@@ -22,6 +22,11 @@ On 2026-12-03 the owner posted an entry for the golden-window conjecture on Math
 It is at <https://mathdb.com/p/414882/golden-window-conjecture-measure-and-dimension-of-a-fractal>.
 Having an entry on MathDB does not mean that its mathematics has been checked.
 The status of the entry is the claim of the person who posted it.
+On 2026-12-15 the owner posted a solution to that entry.
+The solution cites the formalisation in `lean/` and `Submission.lean` at the root.
+It also says that the Lean statements are about the survivor set S, and that the step to the payoff set Tδ is in the paper only.
+MathDB does not check the Lean proof cited in a solution automatically.
+The solution, too, is the claim of the person who posted it.
 
 ## The second paper: joint continuity for the hole at 0 (β > 1)
 
