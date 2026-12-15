@@ -115,9 +115,11 @@ python3 verification/check_lean.py
 ## Formalisation in Lean 4
 
 `lean/` holds a formalisation of the new parts of the paper in Lean 4 with Mathlib.
-Theorem 3.2(3) (strict monotonicity, continuity and the two end limits of the dimension along the curve) is proved with no `sorry`.
-Theorems A–D of §4 are proved in part; the rest is being formalised.
-Known results (the theorems of Lu, Steiner and Zou and others) are not proved but stated as `axiom`s.
+Theorem 3.2(3) (strict monotonicity, continuity and the two end limits of the dimension of S along the curve) is proved with no `sorry`.
+The part of that theorem about Tδ is not formalised.
+Theorems A–D of §4 are proved in part.
+According to the owner, the formalisation of the rest is continuing.
+What is not a new result of the paper (special cases of the theorem of Lu, Steiner and Zou, the change of variables of §2.2, and the definition of z*(δ) in §2.3) is not proved but stated as `axiom`s.
 Which `axiom`s a theorem depends on is shown by `#print axioms` and checked by `lean/Audit.lean`.
 The `lean` job of the CI runs the build and the audit.
 `verification/check_lean.py` checks the shape of that folder without building it.
