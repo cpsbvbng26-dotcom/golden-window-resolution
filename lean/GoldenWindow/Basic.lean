@@ -893,7 +893,7 @@ theorem G_le_of_gap {δ z : ℝ} (hz0 : 0 ≤ z) (hz1 : z < 1)
 
 /-! ## Stage 4: (F2) in general, with the stopping guard
 
-Item 2 of the ordered list in the README.  The paper's (F2) says
+Item 2 of the ordered list in `lean/README.md`.  The paper's (F2) says
 `sₖ < X` for `k ≥ 1` along the forced path, which stops when
 `sₖ ∈ [δX, 1)`.  The formal `forcedPath` continues the recursion
 past the stop by the `L` branch, and there (F2) fails (a stopped
