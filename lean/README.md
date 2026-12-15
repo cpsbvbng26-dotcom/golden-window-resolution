@@ -23,7 +23,9 @@ lake env lean Audit.lean
 `Audit.lean` は、`GoldenWindow` の名の下の宣言をすべて調べます。
 `sorryAx` に依る宣言が一つでもあれば、落ちます。
 置かれた `axiom` が下の表の四つと食い違えば、落ちます。
-下の「何を証明したか」の表に名を挙げた定理が、その行に書いた `axiom` と違うものに依れば、落ちます。
+下の「何を証明したか」の表に名を挙げた定理は、一つずつ、`Audit.lean` の `expectedDeps` に書いた `axiom` と照らされます。
+違うものに依れば、落ちます。
+表の「依る axiom」の列は、その行の定理の `expectedDeps` を合わせたものです。
 Lean の標準の三つ（`propext`、`Classical.choice`、`Quot.sound`）は、表に書いていません。
 2026-12-15 に、この手順でビルドと監査が通ることを確かめました。
 同じ日に、`sorry` の定理を一つ足すと監査が落ちること、`axiom` を一つ足すと監査が落ちることも確かめました。
@@ -64,7 +66,8 @@ CI（`.github/workflows/verify.yml` の `lean`）も、同じ手順を回しま�
 | 定理 A(1)、A(2) の後半、A(3) | なし | 形式化していない | なし |
 | 定理 B の定数：A* が δ = 2/3 での帰還集合であること、Σ (2/3)ⁿ = 1、M と C が正であること | `AStar_eq_returnSet`、`tsum_pow_AStar`、`M_pos`、`C_pos`（`TheoremBC.lean`） | 証明済み | なし |
 | 定理 B の極限と、M のもう一つの表し方 Σ (2/3)ʲ Tʲ(1) | なし | 形式化していない | なし |
-| 定理 C(1)：U が開集合で、Aδ が U の各成分の上で一定の有限集合であること | `isOpen_plateauU`、`theoremC1_component`（`TheoremBC.lean`） | 証明済み | `zStar_spec` |
+| 定理 C(1) の前半：U が開集合であること | `isOpen_plateauU`（`TheoremBC.lean`） | 証明済み | なし |
+| 定理 C(1) の後半：Aδ が U の各成分の上で一定の有限集合であること | `theoremC1_component`（`TheoremBC.lean`） | 証明済み | `zStar_spec` |
 | 定理 C(2)：D が可算で E が零集合であること | なし | 形式化していない | なし |
 | 定理 C(3) のうち、h の連続性・単調性・両端の極限 | `continuousOn_h_window`、`monotoneOn_h_window`、`tendsto_h_left`、`tendsto_h_right`（`Basic.lean`） | 証明済み | `zStar_spec` |
 | 定理 C(3) のうち、U の上で h′ = 0 であること | `hasDerivAt_h_of_mem_plateauU`（`TheoremBC.lean`） | 証明済み | `zStar_spec` |
@@ -94,6 +97,8 @@ h の右連続性は語の数の右連続性から、左連続性は Aδ の有�
 
 `Basic.lean` の注釈が「ordered list」「item」と呼ぶのは、次の並びです。
 第三段階で、早く証明できる順に並べたものです。
+受け取った README にあった表を写しました。
+`Basic.lean` の注釈が名を挙げるのは項 2 から項 10 までで、項 1 の中身はその README だけにあります。
 どれも済んでいます。
 
 | 項 | 中身 | 済んだ段階 |
