@@ -95,6 +95,7 @@ This is the status table of the paper (Status of each result).
 | `continuity/paper/` | LaTeX source and built PDF of the second paper |
 | `continuity/scripts/`, `continuity/expected/` | the scripts behind the numbers of the second paper, and their outputs |
 | `continuity/REFEREE.md` | the record of the internal check of the second paper (run with Claude Code; not peer review) |
+| `lean/` | a formalisation in Lean 4 (Theorem 3.2(3) and part of §4; `lean/README.md`, in Japanese, gives the contents and the status) |
 
 `verification/check_numbers.py` compares each number in its table with the output of the script named for it, and it fails on any decimal printed with three or more places that has no entry.
 Decimals with fewer places and integers are compared only where the table lists them.
@@ -108,7 +109,18 @@ python3 verification/check_numbers_continuity.py
 python3 verification/check_text.py
 python3 verification/check_copies.py
 python3 verification/check_figshare.py
+python3 verification/check_lean.py
 ```
+
+## Formalisation in Lean 4
+
+`lean/` holds a formalisation of the new parts of the paper in Lean 4 with Mathlib.
+Theorem 3.2(3) (strict monotonicity, continuity and the two end limits of the dimension along the curve) is proved with no `sorry`.
+Theorems A–D of §4 are proved in part; the rest is being formalised.
+Known results (the theorems of Lu, Steiner and Zou and others) are not proved but stated as `axiom`s.
+Which `axiom`s a theorem depends on is shown by `#print axioms` and checked by `lean/Audit.lean`.
+The `lean` job of the CI runs the build and the audit.
+`verification/check_lean.py` checks the shape of that folder without building it.
 
 ## Items for Figshare (figshare/)
 
@@ -182,6 +194,10 @@ Claude Code (Anthropic) was used to search and read the literature, to draft and
 The author is responsible for the content.
 Claude is not an author.
 On 2026-12-12, at the owner's request, Muse (Meta) restyled the top of the README.
+The files received do not record which tool wrote the Lean code in `lean/`.
+The owner says it was probably Muse (Meta).
+This has not been confirmed.
+The work of adding `lean/` to this repository (the build, the audit and the corrections of the comments) was done with Claude Code.
 
 ## Error reports and personal data
 
@@ -201,5 +217,5 @@ On 2026-11-19, GitHub's API showed that private vulnerability reporting is not e
 
 ## Licence
 
-The paper and the prose are CC BY 4.0 (`LICENSE`); the scripts and checks are MIT (`LICENSE-CODE`).
+The paper and the prose are CC BY 4.0 (`LICENSE`); the scripts, the checks and the Lean code in `lean/` are MIT (`LICENSE-CODE`).
 Passages by other authors that the papers quote (statements of theorems, lemmas, remarks and the like) are not licensed under CC BY 4.0 or the MIT License and remain their owners'.
