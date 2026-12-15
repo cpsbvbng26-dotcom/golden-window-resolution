@@ -129,7 +129,7 @@ What is not a new result of the paper (special cases of the theorem of Lu, Stein
 Which `axiom`s a theorem depends on is shown by `#print axioms` and checked by `lean/Audit.lean`.
 The `lean` job of the CI runs the build and the audit.
 `verification/check_lean.py` checks the shape of that folder without building it.
-`verification/check_lean_defs.py` transcribes the Lean definitions into Python and checks that they give the numbers printed in the paper.
+`verification/check_lean_defs.py` transcribes some of the Lean definitions (from the forced path to h) into Python and checks that they give the numbers printed in the paper.
 The points a sceptical reader could attack, and the answers, are in the section 「突かれやすいところと守り」 of `lean/README.md` (in Japanese).
 
 `Submission.lean` at the root is there for the solution field of MathDB (Lean proof on GitHub), which asks for a public repository with `Submission.lean` at the root.
