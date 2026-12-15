@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The Lean definitions, transcribed, give the paper's printed numbers (2026-12-15).
 
-The axioms of lean/GoldenWindow/Basic.lean are statements about the formal definitions
-(forcedPath, returnSet, G, zStar, h, dim). If a definition differed from the paper's, an axiom could be
-false. This check transcribes the definitions of Basic.lean literally (the recursion of forcedPath, the
+The axioms of lean/GoldenWindow/Basic.lean are statements about the formal definitions. If a definition
+differed from the paper's, an axiom could be false. This check covers part of them, from the forced path to
+h: it transcribes those definitions of Basic.lean literally (the recursion of forcedPath, the
 stop guard of returnSet, G as a sum over returnSet, zStar as the root of G = 1 in (0,1), h = -log zStar,
 dim = h / log(1/δ) as the dimension-formula axiom states) and compares what they give with numbers printed
 in the paper (paper/golden-window-resolution.tex, Section 4):
@@ -12,8 +12,12 @@ in the paper (paper/golden-window-resolution.tex, Section 4):
    just inside its two ends dim is 0.718152 and 0.735483;
 2. δ = 1/φ + 10^-k: Aδ = {1, N} with N = 44 (k = 10) and N = 379 (k = 80), and dim = 0.1317585615 and
    0.0244019292;
-3. δ = 2/3 - 10^-k: (1 - dim)/(ε C) = 1.00359 (k = 4) and 1.0000695 (k = 6), with C = 11.4760443557125.
+3. δ = 2/3 - 10^-k: (1 - dim)/(ε C) = 1.00359 (k = 4), 1.0000695 (k = 6) and 1.000000015 (k = 10),
+   with C = 11.4760443557125.
 
+survivorS and the maps that define it (T, L, R, H, survivorK, betaTransform, holeEnd) are not transcribed;
+dim is computed from the axiom's formula h / log(1/δ), not from survivorS. The numbers come from the same
+definitions as the paper's own scripts, so this is a check of consistency, not an independent one.
 It does not prove that the definitions match the paper. It shows that they reproduce what the paper
 computed from its own definitions, at these points. Boundary conventions that matter only on the countable
 set D (where some sₖ equals 1 or δX exactly), such as δX ≤ sₖ against δX < sₖ, cannot be seen at these
@@ -99,7 +103,7 @@ def problems(variant="lean"):
         if not close(dm, printed):
             out.append(f"1/φ + 10^-{k}: dim = {mp.nstr(dm, 12)}, printed {printed}")
     C = mp.mpf("11.4760443557125")
-    for k, printed in ((4, "1.00359"), (6, "1.0000695")):
+    for k, printed in ((4, "1.00359"), (6, "1.0000695"), (10, "1.000000015")):
         eps = mp.mpf(10) ** (-k)
         _, _, dm = dim_of(mp.mpf(2) / 3 - eps, variant)
         ratio = (1 - dm) / (eps * C)
@@ -124,7 +128,7 @@ def main():
     if out:
         sys.exit(1)
     print("the transcribed Lean definitions give the paper's printed numbers at the plateau {1, 4}, "
-          "at 1/φ + 10^-10 and 10^-80, and at 2/3 - 10^-4 and 10^-6")
+          "at 1/φ + 10^-10 and 10^-80, and at 2/3 - 10^-4, 10^-6 and 10^-10")
 
 
 if __name__ == "__main__":
