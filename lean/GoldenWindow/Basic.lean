@@ -1631,7 +1631,8 @@ submultiplicativity `N_{m+n} ≤ N_m N_n` (shift invariance), and
 Fekete's lemma giving `entropy δ = lim (1/n) log Nn`, which is
 non-decreasing in `δ`.  The remaining step of item 8 is the
 identification `entropy δ = h δ` via the first-return decomposition
-`∑ Nn zⁿ = Q(z) ∑ⱼ Gδ(z)ʲ`; that is not done yet. -/
+`∑ Nn zⁿ = Q(z) ∑ⱼ Gδ(z)ʲ`; that was not done at this stage;
+stage 6 does it (`entropy_eq_h`). -/
 
 /-- Shift by `m`: if `e ∈ Ωδ` then `i ↦ e (m + i)` is in `Ωδ`
 (the constraints at `k + m`).  Generalises `codingSet_shift`. -/
@@ -1794,7 +1795,8 @@ theorem entropy_nonneg {δ : ℝ} (hδ : 1 / 2 ≤ δ) (hδ1 : δ < 1) :
 `(log Nn)/n` is, by `wordCount_mono`, and the infimum preserves
 the inequality.  This is the entropy half of the paper's
 monotonicity argument; identifying `entropy δ` with `h δ`
-(first-return decomposition) remains. -/
+(first-return decomposition) remained at this stage; stage 6
+does it (`entropy_eq_h`). -/
 theorem entropy_mono {δ δ' : ℝ} (hδ : 1 / 2 ≤ δ) (hle : δ ≤ δ')
     (hδ' : δ' < 1) : entropy δ ≤ entropy δ' := by
   have hδ0 : 0 ≤ δ := by linarith
