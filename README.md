@@ -96,7 +96,7 @@ Figshare の稿（`10.6084/m9.figshare.34419198`、2026-10-13）は、その集�
 | `continuity/paper/` | 二つ目の稿の LaTeX の原稿と、組んだ PDF |
 | `continuity/scripts/`、`continuity/expected/` | 二つ目の稿の数を出す台本と、その出力 |
 | `continuity/REFEREE.md` | 二つ目の稿の点検の記録（Claude Code で行ったもの。査読ではありません） |
-| `lean/` | Lean 4 による形式化（定理 3.2(3) と、§4 の一部。`lean/README.md` に中身と状態があります） |
+| `lean/` | Lean 4 による形式化（定理 3.2(3) と §4 の定理 A〜D。`lean/README.md` に中身と状態があります） |
 
 `verification/check_numbers.py` は、表に載せた紙面の数を、それぞれの台本の出力と突き合わせます。
 紙面にある小数点以下三桁以上の数で、突き合わせの行が無いものがあれば落ちます。
@@ -120,8 +120,7 @@ python3 verification/check_lean.py
 `lean/` に、稿の新しい部分を Lean 4 と Mathlib で形式化したものを置いています。
 定理 3.2(3)（S の次元の、曲線に沿った狭義単調性・連続性・両端の極限）は、`sorry` 無しで証明されています。
 同じ定理の Tδ についての部分は、形式化していません。
-§4 の定理 A〜D は一部を証明しています。
-所有者によれば、残りの形式化は続いています。
+§4 の定理 A〜D も、`sorry` 無しで証明されています。
 稿の新しい結果でないもの（Lu–Steiner–Zou の定理の特別な場合、§2.2 の変数の置き換え、§2.3 の z*(δ) の定め方）は証明せず、`axiom` として置いています。
 どの `axiom` に依るかは `#print axioms` で見え、`lean/Audit.lean` が確かめます。
 CI の `lean` がビルドと監査を回します。

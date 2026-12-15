@@ -95,7 +95,7 @@ This is the status table of the paper (Status of each result).
 | `continuity/paper/` | LaTeX source and built PDF of the second paper |
 | `continuity/scripts/`, `continuity/expected/` | the scripts behind the numbers of the second paper, and their outputs |
 | `continuity/REFEREE.md` | the record of the internal check of the second paper (run with Claude Code; not peer review) |
-| `lean/` | a formalisation in Lean 4 (Theorem 3.2(3) and part of §4; `lean/README.md`, in Japanese, gives the contents and the status) |
+| `lean/` | a formalisation in Lean 4 (Theorem 3.2(3) and Theorems A–D of §4; `lean/README.md`, in Japanese, gives the contents and the status) |
 
 `verification/check_numbers.py` compares each number in its table with the output of the script named for it, and it fails on any decimal printed with three or more places that has no entry.
 Decimals with fewer places and integers are compared only where the table lists them.
@@ -117,8 +117,7 @@ python3 verification/check_lean.py
 `lean/` holds a formalisation of the new parts of the paper in Lean 4 with Mathlib.
 Theorem 3.2(3) (strict monotonicity, continuity and the two end limits of the dimension of S along the curve) is proved with no `sorry`.
 The part of that theorem about Tδ is not formalised.
-Theorems A–D of §4 are proved in part.
-According to the owner, the formalisation of the rest is continuing.
+Theorems A–D of §4 are also proved with no `sorry`.
 What is not a new result of the paper (special cases of the theorem of Lu, Steiner and Zou, the change of variables of §2.2, and the definition of z*(δ) in §2.3) is not proved but stated as `axiom`s.
 Which `axiom`s a theorem depends on is shown by `#print axioms` and checked by `lean/Audit.lean`.
 The `lean` job of the CI runs the build and the audit.
