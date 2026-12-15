@@ -19,7 +19,10 @@ DOI は、2026-11-18 に所有者から受け取った番号です。
 2026-10-13 の Figshare の稿（`10.6084/m9.figshare.34419198`）の新しい版ではなく、別の項目です。
 
 2026-12-03 に、所有者が数学の問題の集まり MathDB に、黄金比の窓の予想の項目を投稿しました。
-URL は <https://mathdb.com/p/414882/golden-window-conjecture-measure-and-dimension-of-a-fractal> です。
+URL は <https://mathdb.com/p/kdb4a195de78/golden-window-conjecture-measure-and-dimension-of-a-fractal> です。
+2026-12-15 に、所有者からこの URL を受け取りました。
+それまでは、2026-12-03 に記録した `/p/414882/` の URL を書いていました。
+古い URL がいまも開くかは、確かめていません。
 MathDB に項目があることは、数学としての正しさが確かめられたことを意味しません。
 項目の状態は、投稿した人の主張です。
 2026-12-15 に、所有者がその項目に解答を投稿しました。
