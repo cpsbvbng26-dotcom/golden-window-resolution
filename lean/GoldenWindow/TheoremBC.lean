@@ -24,19 +24,25 @@ material in `GoldenWindow.Basic` without new machinery:
   and finite at every point of `U`; consequently `h` is locally
   constant on `U` with derivative `0` there, and `dim` has
   derivative `h δ / (δ (log (1/δ))^2) > 0` there (the pointwise
-  content of Theorem C(3) and C(5) on `U`).  The rest of Theorem C(3)
-  (continuity, monotonicity and end limits of `h`) and the strict
-  monotonicity of `dim` in Theorem C(5) are proved in
-  `GoldenWindow.Basic` (`continuousOn_h_window`,
-  `monotoneOn_h_window`, `tendsto_h_left`, `tendsto_h_right`,
-  `strictMonoOn_dim_window`); they are not restated here.
+  content of Theorem C(3)–(5) on `U`); the already-proved
+  continuity, monotonicity and end limits of `h` are restated as
+  the remaining part of Theorem C(3), and strict monotonicity of
+  `dim` as part of Theorem C(5).
+  `D` countable (Theorem C(2), first part) is proved by a
+  polynomial-equation argument, and the consequences of `E`
+  null (`U` dense of full measure, `h' = 0` a.e., the `dim'`
+  formula a.e.) are proved conditionally on that one input.
+  `E` null itself, the Parry-number statement Theorem C(4),
+  `dim` not absolutely continuous, and Theorem B are recorded
+  in comments only, with the order in which they should be
+  attacked.
 
-Not formalised yet: Theorem B itself (what remains is listed in
-the comment "Theorem B: statement and what remains" below), the
-measure-theoretic parts of Theorem C (C(2): `D` countable, `E`
-null; hence `U` dense of full measure, `h' = 0` a.e., `dim` not
-absolutely continuous), and the Parry-number statement C(4).
-None of these is in this file.
+This header and the comments below describe stage 8.  Stage 9
+proves what this file leaves open, in other files: Theorem B and
+the second expression for `M` in `GoldenWindow.TheoremB`, `E` null
+(hence the rest of Theorem C(2) and the a.e. clauses) in
+`GoldenWindow.TheoremCE`, and Theorem C(4) and "`dim` is not
+absolutely continuous" in `GoldenWindow.TheoremC45`.
 -/
 
 open Set MeasureTheory Filter Topology
@@ -69,7 +75,8 @@ def AStar : Set ℕ := {n | 1 ≤ n ∧ digit (2 / 3) (n - 1) = 1}
 `M = ∑_{j ≥ 0} (2/3)^j T^j(1)` with `T(y) = (3/2)y mod 1`, i.e.
 `T = betaTransform (3/2)`; that second expression is not proved
 equal to this one at this stage (see the comment at the end of
-this section). -/
+this section); stage 9 proves it as `M_eq_tsum_betaTransform` in
+`GoldenWindow.TheoremB`. -/
 noncomputable def M : ℝ := ∑' n : AStar, (n : ℕ) * (2 / 3 : ℝ) ^ (n : ℕ)
 
 /-- `C := 9 / (M log (3/2))` (§4.2), the constant in Theorem B. -/
@@ -714,3 +721,282 @@ theorem hasDerivAt_dim_of_mem_plateauU {δ : ℝ} (hδ : δ ∈ plateauU) :
   exact ⟨hderiv.congr_of_eventuallyEq hev,
     div_pos (h_pos_of_mem_window hδ.1)
       (mul_pos hδ0 (pow_pos hlog 2))⟩
+
+/-! ## Theorem C(2), first part: `D` is countable
+
+At `δ ∈ D` with exact hit at index `j`, the digit expansion
+`X = ∑_{i<j} dᵢ δⁱ + δʲ sⱼ` (`X_eq_sum_digit`) with
+`dᵢ ∈ {0, 1}` gives a polynomial equation for `δ`: writing
+`P(δ) = ∑_{i∈S} δⁱ` for `S = {i < j : dᵢ = 1}`,
+`sⱼ = 1` gives `(P + δʲ)·δ(1-δ) = 2δ - 1` and
+`sⱼ = δX` gives `P·δ(1-δ) = (2δ - 1)(1 - δ^{j+1})`.
+For each fixed `j` and `S` these are nonzero polynomials
+(their value at `0` is `1`), hence have finitely many roots;
+`D` is contained in the countable union over `j` and `S`. -/
+
+/-- The polynomial whose roots contain the points of `D` with
+exact hit `sⱼ = 1` and digit support `S` (see above). -/
+noncomputable def exactHitPolyOne (j : ℕ) (S : Finset ℕ) :
+    Polynomial ℝ :=
+  ((∑ i ∈ S, Polynomial.X ^ i) + Polynomial.X ^ j)
+    * Polynomial.X * (1 - Polynomial.X) - (2 * Polynomial.X - 1)
+
+/-- The polynomial whose roots contain the points of `D` with
+exact hit `sⱼ = δX` and digit support `S` (see above). -/
+noncomputable def exactHitPolyDeltaX (j : ℕ) (S : Finset ℕ) :
+    Polynomial ℝ :=
+  (∑ i ∈ S, Polynomial.X ^ i)
+    * Polynomial.X * (1 - Polynomial.X)
+    - (2 * Polynomial.X - 1) * (1 - Polynomial.X ^ (j + 1))
+
+theorem exactHitPolyOne_ne_zero (j : ℕ) (S : Finset ℕ) :
+    exactHitPolyOne j S ≠ 0 := by
+  intro hzero
+  have h := congrArg (Polynomial.eval 0) hzero
+  simp [exactHitPolyOne] at h
+
+theorem exactHitPolyDeltaX_ne_zero (j : ℕ) (S : Finset ℕ) :
+    exactHitPolyDeltaX j S ≠ 0 := by
+  intro hzero
+  have h := congrArg (Polynomial.eval 0) hzero
+  simp [exactHitPolyDeltaX] at h
+
+/-- Theorem C(2), first part: `D` is countable. -/
+theorem exactHitD_countable : exactHitD.Countable := by
+  refine Set.Countable.mono ?_ ?_ (s₁ := exactHitD)
+    (s₂ := ⋃ j : ℕ, ⋃ S : Finset ℕ,
+      {δ | Polynomial.IsRoot (exactHitPolyOne j S) δ} ∪
+      {δ | Polynomial.IsRoot (exactHitPolyDeltaX j S) δ})
+  · intro δ hδ
+    obtain ⟨hδw, j, hj, -⟩ := hδ
+    obtain ⟨hδ0, hδ1, -⟩ := window_bounds hδw
+    -- Digit support `S = {i < j : dᵢ = 1}`.
+    set S : Finset ℕ :=
+      (Finset.range j).filter (fun i => digit δ i = 1) with hS
+    have hdigit01 : ∀ i, digit δ i = 0 ∨ digit δ i = 1 := by
+      intro i
+      unfold digit
+      split_ifs with hi
+      · exact Or.inr rfl
+      · exact Or.inl rfl
+    have hP : (∑ i ∈ S, δ ^ i)
+        = ∑ i ∈ Finset.range j, digit δ i * δ ^ i := by
+      rw [hS, Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hi : digit δ i = 1
+      · rw [if_pos hi, hi, one_mul]
+      · have hi0 : digit δ i = 0 := (hdigit01 i).resolve_right hi
+        rw [if_neg hi, hi0, zero_mul]
+    have hsum := X_eq_sum_digit (δ := δ) hδ0.ne' j
+    rw [← hP] at hsum
+    have hXdef : X δ = (2 * δ - 1) / (δ * (1 - δ)) := rfl
+    have hden : δ * (1 - δ) ≠ 0 :=
+      mul_ne_zero hδ0.ne' (sub_ne_zero.2 (Ne.symm hδ1.ne))
+    refine Set.mem_iUnion.2 ⟨j, Set.mem_iUnion.2 ⟨S, ?_⟩⟩
+    rcases hj with hj1 | hjX
+    · -- Exact hit `sⱼ = 1`.
+      left
+      have hXeq : X δ = (∑ i ∈ S, δ ^ i) + δ ^ j := by
+        rw [hsum, hj1, mul_one]
+      rw [hXdef] at hXeq
+      rw [div_eq_iff hden] at hXeq
+      show Polynomial.eval δ (exactHitPolyOne j S) = 0
+      simp only [exactHitPolyOne, Polynomial.eval_sub,
+        Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_pow,
+        Polynomial.eval_X, Polynomial.eval_one,
+        Polynomial.eval_finset_sum, Polynomial.eval_ofNat]
+      linear_combination -hXeq
+    · -- Exact hit `sⱼ = δX`.
+      right
+      have hXeq : X δ = (∑ i ∈ S, δ ^ i) + δ ^ (j + 1) * X δ := by
+        conv_lhs => rw [hsum, hjX]
+        rw [pow_succ]
+        ring
+      rw [hXdef] at hXeq
+      have heq : (2 * δ - 1)
+          = (∑ i ∈ S, δ ^ i) * (δ * (1 - δ))
+            + δ ^ (j + 1) * (2 * δ - 1) := by
+        field_simp at hXeq
+        linear_combination hXeq
+      show Polynomial.eval δ (exactHitPolyDeltaX j S) = 0
+      simp only [exactHitPolyDeltaX, Polynomial.eval_sub,
+        Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_pow,
+        Polynomial.eval_X, Polynomial.eval_one,
+        Polynomial.eval_finset_sum, Polynomial.eval_ofNat]
+      linear_combination -heq
+  · exact Set.countable_iUnion (fun j =>
+      Set.countable_iUnion (fun S =>
+        ((Polynomial.finite_setOf_isRoot
+          (exactHitPolyOne_ne_zero j S)).countable).union
+        ((Polynomial.finite_setOf_isRoot
+          (exactHitPolyDeltaX_ne_zero j S)).countable)))
+
+/-! ## Theorem C(2)–(5): what follows from `E` null, and restatements
+
+The one missing measure-theoretic input is `E` Lebesgue-null
+(Theorem C(2), second part).  Everything in Theorem C that
+follows from it together with the results above is proved here
+conditionally, so that the remaining work is exactly that one
+input (plus Theorem C(4) and the absolute-continuity clause of
+C(5); see the final comment). -/
+
+/-- If `E` is null then `U` has full measure in the window:
+`window \ U ⊆ E ∪ D`, `D` is countable
+(`exactHitD_countable`), and `U ∪ E ∪ D` covers the window. -/
+theorem volume_window_diff_plateauU_eq_zero
+    (hE : volume neverStopE = 0) :
+    volume (window \ plateauU) = 0 := by
+  apply measure_mono_null _ (measure_union_null hE
+    (exactHitD_countable.measure_zero volume))
+  intro δ hδ
+  obtain ⟨hδw, hδU⟩ := hδ
+  rcases window_subset_plateauU_union hδw with (h | h) | h
+  · exact absurd h hδU
+  · exact Or.inl h
+  · exact Or.inr h
+
+/-- If `E` is null then `U` is dense in the window
+(Theorem C(2): "`U` is open, dense and of full measure";
+openness is `isOpen_plateauU`): a point of the window outside
+`closure U` would have a neighbourhood interval inside
+`window \ U`, of positive measure. -/
+theorem window_subset_closure_plateauU
+    (hE : volume neverStopE = 0) :
+    window ⊆ closure plateauU := by
+  intro δ hδw
+  by_contra hnot
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1
+    (isClosed_closure.isOpen_compl.mem_nhds hnot)
+  obtain ⟨ε₂, hε₂, hball₂⟩ := Metric.mem_nhds_iff.1
+    (isOpen_Ioo.mem_nhds hδw)
+  set ε' : ℝ := min ε ε₂ with hε'
+  have hε'pos : 0 < ε' := lt_min hε hε₂
+  have hsub : Set.Ioo (δ - ε') (δ + ε') ⊆ window \ plateauU := by
+    intro x hx
+    have hdist : dist x δ < ε' := by
+      rw [Real.dist_eq, abs_lt]
+      constructor <;> linarith [hx.1, hx.2]
+    refine ⟨hball₂ (lt_of_lt_of_le hdist (min_le_right ε ε₂)), ?_⟩
+    intro hxU
+    exact hball (lt_of_lt_of_le hdist (min_le_left ε ε₂))
+      (subset_closure hxU)
+  have hle := measure_mono (μ := volume) hsub
+  rw [volume_window_diff_plateauU_eq_zero hE] at hle
+  rw [Real.volume_Ioo] at hle
+  have hpos : (0 : ENNReal) < ENNReal.ofReal (δ + ε' - (δ - ε')) := by
+    rw [ENNReal.ofReal_pos]
+    linarith
+  exact absurd (le_antisymm hle (zero_le _)) (ne_of_gt hpos)
+
+/-- If `E` is null then `h' = 0` almost everywhere on the
+window (Theorem C(3), last clause): almost every point of the
+window lies in `U`, where `h` is locally constant. -/
+theorem ae_hasDerivAt_h_eq_zero (hE : volume neverStopE = 0) :
+    ∀ᵐ δ ∂volume, δ ∈ window → HasDerivAt h 0 δ := by
+  rw [ae_iff]
+  apply measure_mono_null _
+    (volume_window_diff_plateauU_eq_zero hE)
+  intro δ hδ
+  simp only [Set.mem_setOf_eq, Classical.not_imp] at hδ
+  exact ⟨hδ.1, fun hU => hδ.2 (hasDerivAt_h_of_mem_plateauU hU)⟩
+
+/-- If `E` is null then
+`dim' = h / (δ log²(1/δ)) > 0` almost everywhere on the window
+(Theorem C(5), derivative clause, with `β = 1/δ`). -/
+theorem ae_hasDerivAt_dim (hE : volume neverStopE = 0) :
+    ∀ᵐ δ ∂volume, δ ∈ window →
+      HasDerivAt dim (h δ / (δ * (Real.log (1 / δ)) ^ 2)) δ ∧
+      0 < h δ / (δ * (Real.log (1 / δ)) ^ 2) := by
+  rw [ae_iff]
+  apply measure_mono_null _
+    (volume_window_diff_plateauU_eq_zero hE)
+  intro δ hδ
+  simp only [Set.mem_setOf_eq, Classical.not_imp] at hδ
+  exact ⟨hδ.1, fun hU => hδ.2 (hasDerivAt_dim_of_mem_plateauU hU)⟩
+
+/-- Theorem C(3), the parts already proved in stages 1–7,
+restated: `h` is continuous and non-decreasing on the window,
+`h(1/φ+) = 0` and `h(2/3-) = log (3/2)` (one-sided limits).
+The remaining clause, `h' = 0` a.e. ("devil's staircase"), is
+`ae_hasDerivAt_h_eq_zero`, conditional on `E` null. -/
+theorem theoremC3_proved_part :
+    ContinuousOn h window ∧ MonotoneOn h window ∧
+    Tendsto h (𝓝[>] (1 / φ)) (𝓝 0) ∧
+    Tendsto h (𝓝[<] (2 / 3 : ℝ)) (𝓝 (Real.log (3 / 2))) :=
+  ⟨continuousOn_h_window, monotoneOn_h_window,
+    tendsto_h_left, tendsto_h_right⟩
+
+/-- Theorem C(5), the parts already proved, restated:
+`dim = h / log β` with `β = 1/δ` on the window (dimension
+formula), and `dim` is strictly increasing there.  The
+derivative clause on `U` is `hasDerivAt_dim_of_mem_plateauU`
+(a.e. form: `ae_hasDerivAt_dim`, conditional on `E` null);
+"not absolutely continuous" is not proved in this file; stage 9
+proves it in `GoldenWindow.TheoremC45` (`theoremC5_unconditional`). -/
+theorem theoremC5_proved_part :
+    (∀ δ ∈ window, dim δ = h δ / Real.log (1 / δ)) ∧
+    StrictMonoOn dim window :=
+  ⟨fun _ hδ => (known_lu_steiner_zou_dimension_formula hδ).1,
+    strictMonoOn_dim_window⟩
+
+/-! ## What remains, and in which order
+
+Proved in this file: the definitions `A*`, `M`, `C`, `U`, `E`,
+`D`; `A* = returnSet (2/3)`, `1, 3, 9 ∈ A*`, `2 ∉ A*`,
+`∑_{n ∈ A*} (2/3)^n = 1`; summability of the `M` series,
+`M ≥ 14/9 > 0`, `C > 0`; `U ∪ E ∪ D` covers the window, `U`
+disjoint from `E` and `D`; Theorem C(1) in full (`U` open,
+`Aδ` a fixed finite set on each component of `U`, `h` constant
+there); `h' = 0` and `dim' = h/(δ log²(1/δ)) > 0` at every
+point of `U`; `D` countable (Theorem C(2), first part); and,
+conditional on `E` null, `U` dense of full measure in the
+window, `h' = 0` a.e. and the `dim'` formula a.e.  Theorem C(3)
+apart from `h' = 0` a.e., and strict monotonicity of `dim` in
+C(5), are restated from stages 1–7.
+
+Not proved, in the order they should be attacked:
+
+1. `E` is Lebesgue-null (Theorem C(2), second part).  This is
+   the single input that completes C(2) and, via the
+   conditional results above, the a.e. clauses of C(3) and C(5).
+   Expected route: for each `k`, the set of `δ` whose path has
+   not stopped by step `k` is a finite union of intervals on
+   which the branch pattern is fixed; on each, `s_k(δ)` is an
+   explicit rational function with derivative bounded below
+   (expansion), so the subset also avoiding the hole at step
+   `k + 1` has measure contracted by a factor `< 1` uniformly
+   on compact subintervals of the window; then exhaust the
+   window by compacts.  Needs: branch-pattern intervals and a
+   derivative lower bound for `δ ↦ forcedPath δ k` on them
+   (compare `tendsto_forcedPath_of_ne_one`), plus a
+   Borel–Cantelli / geometric-decay measure estimate.  This is
+   the main remaining analytic step of Theorem C.
+2. Theorem C(4): for `δ ∈ U`, `u = 1_{Aδ}` satisfies
+   `σᵏu ≺ u` for all `k ≥ 1`, `u` is the greedy expansion of
+   `1` in base `e^{h(δ)}` (simple Parry number), distinct
+   components have distinct `h`, and the non-degenerate
+   plateaus of `h` are exactly the closures of the components
+   of `U`.  None of the Parry-number / lexicographic machinery
+   exists in the project yet; `u`, the shift `σ` and `≺` would
+   have to be defined first.  The plateau identification should
+   follow from C(1) (proved), continuity and monotonicity of
+   `h`, and density of `U` (item 1); "distinct components have
+   distinct `h`" additionally needs strict increase of `h`
+   across components, i.e. that `h` cannot take the same value
+   on two components separated by a point of `E ∪ D`.
+3. `dim` is not absolutely continuous (Theorem C(5), last
+   clause).  Route once item 1 is done: `dim' = h/(δ log²β)`
+   a.e. and `h` is a devil's staircase, so the a.e. derivative
+   of `dim` integrates to less than the total increase
+   `dim(2/3-) - dim(1/φ+) = 1`; or directly, `dim` maps the
+   null set `E ∪ D` onto a set of positive measure.  Needs
+   absolute-continuity / fundamental-theorem machinery for
+   monotone functions, which Mathlib has only in part.
+4. Theorem B (see the comment after `C_pos` for the two steps:
+   the second expression for `M`, then the asymptotics of
+   `Gδ` as `δ ↑ 2/3`).  Independent of items 1–3; the
+   `M = ∑ (2/3)^j T^j(1)` identity is elementary and can be
+   done first. -/
+
+end GoldenWindow

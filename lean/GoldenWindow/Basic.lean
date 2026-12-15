@@ -23,9 +23,9 @@ monotonicity of `h` and strict monotonicity of `dim`), and
 stage 7 proves continuity of `h` (right continuity from word
 counts, left continuity by block repetition at an exact stop),
 completing Theorem 3.2(3) with no `sorry`.  Theorems A–D of §4
-are formalised in part, in `GoldenWindow.TheoremA`,
-`GoldenWindow.TheoremBC` and `GoldenWindow.TheoremD`; each of those
-files says what it proves and what it does not.
+are formalised in `GoldenWindow.TheoremA`, `GoldenWindow.TheoremB`,
+`GoldenWindow.TheoremBC`, `GoldenWindow.TheoremCE`,
+`GoldenWindow.TheoremC45` and `GoldenWindow.TheoremD`.
 
 Credit split, exactly as in the paper (§3, p. 3):
 * Theorem 3.1 (measure zero) and Theorem 3.2(1) (dimension formula)
