@@ -8,9 +8,14 @@ The build itself (lake build, then lake env lean Audit.lean) runs in the `lean` 
    `lake build` builds all of them. (Before 2026-12-15 it imported Basic only, and the three
    files of §4 were not built.)
 2. The `axiom` declarations in the Lean sources are exactly the names in the axiom table of
-   lean/README.md, and exactly the names that lean/Audit.lean expects.
+   lean/README.md, and exactly the names in `expectedDeclared` of lean/Audit.lean.
+   The column of axioms in the table of proved results is, row by row, the union of what
+   `expectedDeps` of lean/Audit.lean lists for the theorems of that row, and every theorem of
+   that table is in `expectedDeps` and the other way round. (Audit.lean checks `expectedDeps`
+   against `#print axioms`; this check ties the README to it.)
 3. No `sorry` or `admit` outside comments and strings.
-4. Every Lean name in the table of proved results in lean/README.md is declared as a theorem.
+4. Every Lean name in the table of proved results in lean/README.md is declared as a theorem;
+   a row marked proved names at least one, and a row that is not proved names none.
 5. The versions: lean-toolchain is Lean v4.15.0, lakefile.lean requires Mathlib at v4.15.0,
    lake-manifest.json pins Mathlib with that input revision, and lean/README.md states both.
 6. The counts that lean/README.md writes in words: the four files the root imports, the four
@@ -110,7 +115,8 @@ def problems(d):
     # 2. axioms: sources = README table = Audit.lean
     declared = sorted(n for s in code.values() for n in re.findall(r"^\s*axiom\s+([\w.']+)", s, re.M))
     table = sorted(c.strip("`") for c in table_first_cells(section(d["readme"], "axiom として置いた結果")))
-    audit = sorted(n.split(".")[-1] for n in re.findall(r"`GoldenWindow\.([\w.']+)", d["audit"].split("def allowedMain")[0]))
+    m = re.search(r"def expectedDeclared[^\[]*\[(.*?)\]", d["audit"], re.S)
+    audit = sorted(n.split(".")[-1] for n in re.findall(r"`GoldenWindow\.([\w.']+)", m.group(1))) if m else []
     if declared != table:
         out.append(f"lean/README.md: the axiom table {table} is not the axioms declared in the sources {declared}")
     if declared != audit:
@@ -128,14 +134,40 @@ def problems(d):
     rows = [ln for ln in proved.splitlines() if ln.startswith("|") and not ln.startswith("| ---")][1:]
     if not rows:
         out.append("lean/README.md: the table of proved results is missing")
+    short = {"zStar": "zStar_spec", "dim": "known_lu_steiner_zou_dimension_formula",
+             "measureZero": "known_lu_steiner_zou_measure_zero", "reduction": "survivorS_eq_image_survivorK"}
+    deps = {}
+    m = re.search(r"def expectedDeps[^\[]*\[(.*?)\]\)\]", d["audit"], re.S)
+    for name, lst in re.findall(r"\(`GoldenWindow\.([\w.']+),\s*\[(.*?)\]\)", (m.group(0) if m else "")):
+        deps[name.split(".")[-1]] = {short.get(a, a) for a in re.findall(r"`([\w.']+)", lst)}
+    if not deps:
+        out.append("lean/Audit.lean: expectedDeps is missing or unreadable")
+    cited = set()
     for ln in rows:
         cells = [c.strip() for c in ln.split("|")[1:-1]]
+        if len(cells) != 4:
+            out.append(f"lean/README.md: a row of the table of proved results does not have four cells: {cells[0] if cells else ln}")
+            continue
         names = [n for n in re.findall(r"`([\w.']+)`", cells[1]) if not n.endswith(".lean")]
-        if cells[2] == "証明済み" and not names:
+        proved = cells[2] == "証明済み"
+        if proved and not names:
             out.append(f"lean/README.md: a row marked proved names no theorem: {cells[0]}")
+        if not proved and names:
+            out.append(f"lean/README.md: a row not marked proved names theorems: {cells[0]}")
         for n in names:
+            cited.add(n)
             if n not in theorems:
                 out.append(f"lean/README.md: `{n}` is not a theorem in the sources")
+        col = set(re.findall(r"`([\w.']+)`", cells[3]))
+        if not col and cells[3] != "なし":
+            out.append(f"lean/README.md: the axiom cell of '{cells[0]}' is neither axioms nor なし")
+        want = set().union(*(deps.get(n, set()) for n in names)) if names else set()
+        if col != want:
+            out.append(f"lean/README.md: the row '{cells[0]}' lists the axioms {sorted(col)}, Audit.lean's expectedDeps gives {sorted(want)}")
+    for n in sorted(cited - set(deps)):
+        out.append(f"lean/Audit.lean: `{n}` is in the README table but not in expectedDeps")
+    for n in sorted(set(deps) - cited):
+        out.append(f"lean/README.md: `{n}` is in expectedDeps of Audit.lean but not in the table")
 
     # 5. versions
     if d["toolchain"].strip() != "leanprover/lean4:" + VERSION:
@@ -191,6 +223,11 @@ def break_test(d):
         ("a new axiom in the sources", variant(mods=mod("TheoremD", lambda s: s + "\naxiom extra_assumption : (1 : Nat) = 2\n"))),
         ("an axiom dropped from the README table", variant(readme=lambda s: s.replace(f"| `{first_ax}` |", "| removed |"))),
         ("Audit.lean expects another axiom", variant(audit=lambda s: s.replace(f"`GoldenWindow.{first_ax}", "`GoldenWindow.other_axiom", 1))),
+        ("the README drops an axiom from a row", variant(readme=lambda s: s.replace("| 証明済み | `zStar_spec`、`known_lu_steiner_zou_dimension_formula` |", "| 証明済み | `zStar_spec` |", 1))),
+        ("the README adds an axiom to a row", variant(readme=lambda s: s.replace("（`TheoremA.lean`） | 証明済み | なし |", "（`TheoremA.lean`） | 証明済み | `zStar_spec` |", 1))),
+        ("expectedDeps changes a theorem's axioms", variant(audit=lambda s: s.replace("(`GoldenWindow.theoremC1_component, [`zStar])", "(`GoldenWindow.theoremC1_component, [])", 1))),
+        ("expectedDeps drops a theorem of the table", variant(audit=lambda s: s.replace("   (`GoldenWindow.M_pos, []),\n", "", 1))),
+        ("an unproved row names a theorem", variant(readme=lambda s: s.replace("| 定理 C(4)：Parry 数と台地 | なし |", "| 定理 C(4)：Parry 数と台地 | `M_pos` |", 1))),
         ("a sorry in a proof", variant(mods=mod("TheoremA", lambda s: s.replace(":= by", ":= by\n  sorry", 1)))),
         ("an admit in a proof", variant(mods=mod("TheoremBC", lambda s: s.replace(":= by", ":= by\n  admit", 1)))),
         ("the README names a theorem that is not there", variant(readme=lambda s: s.replace("`theoremA_two`", "`theoremA_one`", 1))),
