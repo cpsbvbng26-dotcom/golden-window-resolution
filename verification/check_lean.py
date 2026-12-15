@@ -18,8 +18,8 @@ The build itself (lake build, then lake env lean Audit.lean) runs in the `lean` 
    a row marked proved names at least one, and a row that is not proved names none.
 5. The versions: lean-toolchain is Lean v4.15.0, lakefile.lean requires Mathlib at v4.15.0,
    lake-manifest.json pins Mathlib with that input revision, and lean/README.md states both.
-6. The counts that lean/README.md writes in words: the four files the root imports, the four
-   axioms of the table, the three files of §4.
+6. The counts that lean/README.md writes in words: the files the root imports and the axioms
+   of the table.
 7. No path of a particular machine (a home directory or /tmp) anywhere in lean/.
 
   python3 verification/check_lean.py           # the check
@@ -189,7 +189,6 @@ def problems(d):
     counts = [
         (len(mods), "`GoldenWindow.lean` が読み込む{}つのファイル"),
         (len(declared), "下の表の{}つ"),
-        (len([m for m in mods if m != "Basic"]), "§4 の{}つのファイル"),
     ]
     for k, pat in counts:
         if pat.format(KANJI.get(k, str(k))) not in d["readme"]:
@@ -227,7 +226,7 @@ def break_test(d):
         ("the README adds an axiom to a row", variant(readme=lambda s: s.replace("（`TheoremA.lean`） | 証明済み | なし |", "（`TheoremA.lean`） | 証明済み | `zStar_spec` |", 1))),
         ("expectedDeps changes a theorem's axioms", variant(audit=lambda s: s.replace("(`GoldenWindow.theoremC1_component, [`zStar])", "(`GoldenWindow.theoremC1_component, [])", 1))),
         ("expectedDeps drops a theorem of the table", variant(audit=lambda s: s.replace("   (`GoldenWindow.M_pos, []),\n", "", 1))),
-        ("an unproved row names a theorem", variant(readme=lambda s: s.replace("| 定理 C(4)：Parry 数と台地 | なし |", "| 定理 C(4)：Parry 数と台地 | `M_pos` |", 1))),
+        ("an unproved row names a theorem", variant(readme=lambda s: s.replace("| 定理 3.2 の Tδ（利得の集合）についての部分 | なし |", "| 定理 3.2 の Tδ（利得の集合）についての部分 | `M_pos` |", 1))),
         ("a sorry in a proof", variant(mods=mod("TheoremA", lambda s: s.replace(":= by", ":= by\n  sorry", 1)))),
         ("an admit in a proof", variant(mods=mod("TheoremBC", lambda s: s.replace(":= by", ":= by\n  admit", 1)))),
         ("the README names a theorem that is not there", variant(readme=lambda s: s.replace("`theoremA_two`", "`theoremA_one`", 1))),
@@ -236,7 +235,7 @@ def break_test(d):
         ("another Mathlib version in the lakefile", variant(lakefile=lambda s: s.replace(f'@ "{VERSION}"', '@ "master"'))),
         ("another Mathlib version in the manifest", variant(manifest=lambda s: s.replace(f'"inputRev": "{VERSION}"', '"inputRev": "master"'))),
         ("the README states another version", variant(readme=lambda s: s.replace(f"Lean は {VERSION[1:]} です", "Lean は 4.16.0 です"))),
-        ("a fifth module", variant(mods=lambda m: {**m, "TheoremE": "import GoldenWindow.Basic\n"},
+        ("a module the README does not count", variant(mods=lambda m: {**m, "TheoremE": "import GoldenWindow.Basic\n"},
                                    root=lambda s: s + "import GoldenWindow.TheoremE\n")),
         ("a machine path in the README", variant(other=lambda o: {**o, "README.md": o["README.md"] + "\n~/workspace/lean-golden-window/\n"})),
         ("a /tmp path in a Lean file", variant(other=lambda o: {**o, "lakefile.lean": o["lakefile.lean"] + "\n-- /tmp/tarshim/tar\n"})),

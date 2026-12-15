@@ -33,20 +33,22 @@ formalisation it depends on (`zStar` = `zStar_spec`, `dim` =
 `known_lu_steiner_zou_dimension_formula`). -/
 def expectedDeps : List (Name × List Name) :=
   [(`GoldenWindow.theorem_3_2_3_along_curve, [`dim, `zStar]),
+   (`GoldenWindow.theoremA_one, [`dim, `zStar]),
    (`GoldenWindow.theoremA_two, []),
+   (`GoldenWindow.theoremA_two_three, [`dim, `zStar]),
    (`GoldenWindow.AStar_eq_returnSet, []),
    (`GoldenWindow.tsum_pow_AStar, []),
    (`GoldenWindow.M_pos, []),
    (`GoldenWindow.C_pos, []),
+   (`GoldenWindow.M_eq_tsum_betaTransform, []),
+   (`GoldenWindow.theoremB, [`dim, `zStar]),
    (`GoldenWindow.isOpen_plateauU, []),
    (`GoldenWindow.theoremC1_component, [`zStar]),
-   (`GoldenWindow.continuousOn_h_window, [`zStar]),
-   (`GoldenWindow.monotoneOn_h_window, [`zStar]),
-   (`GoldenWindow.tendsto_h_left, [`zStar]),
-   (`GoldenWindow.tendsto_h_right, [`zStar]),
-   (`GoldenWindow.hasDerivAt_h_of_mem_plateauU, [`zStar]),
-   (`GoldenWindow.strictMonoOn_dim_window, [`dim, `zStar]),
-   (`GoldenWindow.hasDerivAt_dim_of_mem_plateauU, [`dim, `zStar]),
+   (`GoldenWindow.theoremC2, [`dim, `zStar]),
+   (`GoldenWindow.theoremC3_proved_part, [`zStar]),
+   (`GoldenWindow.hasDerivAt_h_eq_zero_ae, [`dim, `zStar]),
+   (`GoldenWindow.theoremC4_unconditional, [`dim, `zStar]),
+   (`GoldenWindow.theoremC5_unconditional, [`dim, `zStar]),
    (`GoldenWindow.TheoremD.theoremD, [])]
 
 /-- The short names used in `expectedDeps`. -/
