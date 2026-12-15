@@ -81,13 +81,11 @@ jobs:
 
   # lean/ の Lean 4 の形式化。elan と Lean 4.15.0 は版と SHA-256 を固定して GitHub の Release から取る。
   # Mathlib は lake-manifest.json が固定した commit で、組んだものをキャッシュから取る。
-  # Audit.lean は sorryAx に依る宣言、表に無い axiom、主定理の余分な仮定のどれかがあれば落ちる。
+  # 根の lakefile.lean（Submission.lean を含む）と lean/lakefile.lean の両方で組む。
+  # Audit.lean は sorryAx に依る宣言、表に無い axiom、README の表の定理の依存の食い違いのどれかがあれば落ちる。
   lean:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    defaults:
-      run:
-        working-directory: lean
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { persist-credentials: false }
@@ -104,6 +102,8 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain link leanprover--lean4---v4.15.0 "$RUNNER_TEMP/tc/lean-4.15.0-linux"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: lean --version
-      - run: lake exe cache get
-      - run: lake build
-      - run: lake env lean Audit.lean
+      - name: 根で組む（Submission.lean を含む）
+        run: lake exe cache get && lake build && lake env lean lean/Audit.lean
+      - name: lean/ の中で組む
+        working-directory: lean
+        run: lake exe cache get && lake build && lake env lean Audit.lean
