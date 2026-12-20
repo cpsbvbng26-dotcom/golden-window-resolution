@@ -151,6 +151,8 @@ CI の `lean` がビルドと監査を回します。
 Figshare の API と DataCite で、公開されていること（DataCite の状態は findable）と、上げた二つのファイルがこちらで作ったものと MD5 まで同じことを確かめました。
 Figshare の記録の題は、稿の PDF の題と違います（記録は「Lean 4 formalisation of the resolution of the golden-window conjecture (Theorem 3.2(3) and Theorems A–D)」）。
 
+定理 3.2(3) の条件付き形式化は、Palomar Registry にも登録されています。Palomar ID は `PALOMAR-2026-12-19-000318` で、記録は https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000318&version=1 です。Palomar の登録は機械検証と自動レビューを通ったことを示すもので、査読ではありません。
+
 ## Figshare に置く品（figshare/）
 
 黄金比の窓の予想について、Figshare に置く五つの品を `figshare/` に置いています。
