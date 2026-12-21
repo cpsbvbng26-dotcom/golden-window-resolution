@@ -18,6 +18,13 @@ The number was received from the owner on 2026-11-18.
 The content of the Figshare record it points to has not been checked.
 It is a separate item, not a new version of the Figshare preprint of 2026-10-13 (`10.6084/m9.figshare.34419198`).
 
+On 2026-12-21 a revised version of the paper was published on Hexagon.
+Its identifier is [`hexagon:2612.04870v1`](https://hexagonmath.org/2612.04870v1); it has no DOI.
+It passed moderation and has not been peer reviewed.
+It takes in the corrections the moderators asked for, so its text is not the same as the Figshare paper.
+The Figshare paper and its PDF are unchanged.
+The Hexagon page states the origin of the text as primarily AI-generated, with some parts checked and understood by a human.
+
 On 2026-12-03 the owner posted an entry for the golden-window conjecture on MathDB, a database of mathematical problems.
 It is at <https://mathdb.com/p/kdb4a195de78/golden-window-conjecture-measure-and-dimension-of-a-fractal>.
 The owner gave this URL on 2026-12-15.
