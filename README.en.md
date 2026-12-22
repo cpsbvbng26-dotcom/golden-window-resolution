@@ -24,6 +24,9 @@ It passed moderation and has not been peer reviewed.
 It takes in the corrections the moderators asked for, so its text is not the same as the Figshare paper.
 The Figshare paper and its PDF are unchanged.
 The Hexagon page states the origin of the text as primarily AI-generated, with some parts checked and understood by a human.
+The disclosure of v1 named only Claude Code and Lean 4 as tools; it left out Muse (Meta), used for the second round of the revision.
+A version that corrects the disclosure, [`hexagon:2612.04870v2`](https://hexagonmath.org/2612.04870v2), dated 2026-12-21, has been published; it is the current version.
+Its author comments say that the only other change is that the cross-list now shows math.CO alone.
 
 On 2026-12-03 the owner posted an entry for the golden-window conjecture on MathDB, a database of mathematical problems.
 It is at <https://mathdb.com/p/kdb4a195de78/golden-window-conjecture-measure-and-dimension-of-a-fractal>.
