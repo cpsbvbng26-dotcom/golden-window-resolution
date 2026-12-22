@@ -24,6 +24,9 @@ DOI は、2026-11-18 に所有者から受け取った番号です。
 モデレーターの求めた直しを入れた版で、Figshare の稿と本文は同じではありません。
 Figshare の稿と PDF には手を入れていません。
 Hexagon の頁は、文の出どころを「主に言語モデルが書き、一部を人が確かめて理解した」と示しています。
+v1 の開示は、使った道具として Claude Code と Lean 4 だけを挙げていました。2 回目の直しに使った Muse（Meta）が抜けていました。
+2026-12-21 の日付で、開示を直した版 [`hexagon:2612.04870v2`](https://hexagonmath.org/2612.04870v2) が公開されました。いまの版はこれです。
+著者の注記は、ほかに変えたのはクロスリストを math.CO だけにしたことで、本文はほかに変えていないと書いています。
 
 2026-12-03 に、所有者が数学の問題の集まり MathDB に、黄金比の窓の予想の項目を投稿しました。
 URL は <https://mathdb.com/p/kdb4a195de78/golden-window-conjecture-measure-and-dimension-of-a-fractal> です。
