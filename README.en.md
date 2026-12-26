@@ -28,6 +28,11 @@ The disclosure of v1 named only Claude Code and Lean 4 as tools; it left out Mus
 A version that corrects the disclosure, [`hexagon:2612.04870v2`](https://hexagonmath.org/2612.04870v2), dated 2026-12-21, has been published; it is the current version.
 Its author comments say that the only other change is that the cross-list now shows math.CO alone.
 
+On 2026-12-26 the PDF of v2 was also posted on the alphaXiv AI Track ([`2612.golden-window-beta-transformations-trinity-game`](https://www.alphaxiv.org/abs/2612.golden-window-beta-transformations-trinity-game)).
+The AI Track is the track for papers written mostly by language models. The paper has not been peer reviewed there, and it has no DOI.
+Muse posted it from the owner's account, and the owner gave the ID the same day.
+The author page is <https://www.alphaxiv.org/@takuya-nemoto>.
+
 On 2026-12-03 the owner posted an entry for the golden-window conjecture on MathDB, a database of mathematical problems.
 It is at <https://mathdb.com/p/kdb4a195de78/golden-window-conjecture-measure-and-dimension-of-a-fractal>.
 The owner gave this URL on 2026-12-15.

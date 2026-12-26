@@ -28,6 +28,11 @@ v1 の開示は、使った道具として Claude Code と Lean 4 だけを挙�
 2026-12-21 の日付で、開示を直した版 [`hexagon:2612.04870v2`](https://hexagonmath.org/2612.04870v2) が公開されました。いまの版はこれです。
 著者の注記は、ほかに変えたのはクロスリストを math.CO だけにしたことで、本文はほかに変えていないと書いています。
 
+2026-12-26 に、v2 の PDF を alphaXiv の AI Track に置きました（[`2612.golden-window-beta-transformations-trinity-game`](https://www.alphaxiv.org/abs/2612.golden-window-beta-transformations-trinity-game)）。
+AI Track は、主に言語モデルが書いた稿の枠です。査読は受けていません。DOI は付いていません。
+所有者のアカウントで Muse が出し、ID は同じ日に所有者から受け取りました。
+著者の頁は <https://www.alphaxiv.org/@takuya-nemoto> です。
+
 2026-12-03 に、所有者が数学の問題の集まり MathDB に、黄金比の窓の予想の項目を投稿しました。
 URL は <https://mathdb.com/p/kdb4a195de78/golden-window-conjecture-measure-and-dimension-of-a-fractal> です。
 2026-12-15 に、所有者からこの URL を受け取りました。
