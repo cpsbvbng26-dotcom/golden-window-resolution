@@ -29,7 +29,9 @@ v1 の開示は、使った道具として Claude Code と Lean 4 だけを挙�
 著者の注記は、ほかに変えたのはクロスリストを math.CO だけにしたことで、本文はほかに変えていないと書いています。
 
 2026-12-26 に、v2 の PDF を alphaXiv の AI Track に置きました（[`2612.golden-window-beta-transformations-trinity-game`](https://www.alphaxiv.org/abs/2612.golden-window-beta-transformations-trinity-game)）。
-AI Track は、主に言語モデルが書いた稿の枠です。査読は受けていません。DOI は付いていません。
+AI Track は、主に言語モデルが書いた稿の枠です。査読は受けていません。
+同じ日に、alphaXiv の DOI [`10.83249/rkka-9r19`](https://doi.org/10.83249/rkka-9r19) が振られました。DataCite に登録された DOI で、DataCite の API で同じ日に確かめました。
+稿を引くときは、これまでどおり Zenodo の写しの DOI を使います。
 所有者のアカウントで Muse が出し、ID は同じ日に所有者から受け取りました。
 著者の頁は <https://www.alphaxiv.org/@takuya-nemoto> です。
 
